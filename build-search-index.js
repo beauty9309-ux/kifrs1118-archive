@@ -2,7 +2,7 @@
 /**
  * build-search-index.js — 검색 색인 생성
  *
- * issues/ 와 amendments/ 의 콘텐츠 페이지에서 제목·요약·근거 문단번호·본문을 뽑아
+ * issues/ · amendments/ · notes/ 의 콘텐츠 페이지에서 제목·요약·근거 문단번호·본문을 뽑아
  * search-index.json 을 만든다. 브라우저가 이 파일 하나만 받아 클라이언트에서 검색한다.
  *
  * 페이지를 추가하거나 제목을 고치면 다시 실행할 것:
@@ -18,6 +18,8 @@ const path = require("path");
 const DROP = [
   /<p class="notice">[\s\S]*?<\/p>/gi,
   /<div class="source">[\s\S]*?<\/div>/gi,
+  // 기타자료(C축)의 성격 고지 배너도 모든 페이지에 반복되므로 색인에서 뺀다
+  /<div class="lab">[\s\S]*?<\/div>/gi,
 ];
 
 function textOf(html) {
@@ -36,6 +38,20 @@ function textOf(html) {
 function pick(re, html) {
   const m = html.match(re);
   return m ? textOf(m[1]) : "";
+}
+
+// 본문이 JS로 그려지는 페이지 — 데이터 파일에서 검색용 텍스트를 따로 뽑는다.
+// 안 하면 페이지는 멀쩡히 보이는데 그 안의 낱말이 사이트 검색에 전혀 안 잡힌다.
+function dataText(slug) {
+  if (slug !== "case-explorer") return "";
+  const src = fs.readFileSync("cases.js", "utf8");
+  const parts = [];
+  for (const key of ["account", "desc", "note"]) {
+    const re = new RegExp(key + ':"([^"]*)"', "g");
+    let m;
+    while ((m = re.exec(src))) if (m[1]) parts.push(m[1]);
+  }
+  return parts.join(" ");
 }
 
 function collect(dir, cat) {
@@ -65,16 +81,27 @@ function collect(dir, cat) {
       u: `/${path.basename(dir)}/${slug}`,
       t: pick(/<h1[^>]*>([\s\S]*?)<\/h1>/i, html),
       d: pick(/<p class="dek">([\s\S]*?)<\/p>/i, html),
-      c: cat === "쟁점" && slug === "faultlines" ? "정리" : cat,
+      c:
+        cat === "쟁점" && slug === "faultlines"
+          ? "정리"
+          : cat === "노트" && slug === "ax-classification-review"
+          ? "실험"
+          : cat === "노트" && slug === "case-explorer"
+          ? "데이터"
+          : cat,
       w: pick(/"datePublished":\s*"([^"]+)"/i, html),
       p: [...paras].join(" "),
-      b: textOf(DROP.reduce((s, re) => s.replace(re, " "), main)),
+      b: (textOf(DROP.reduce((s, re) => s.replace(re, " "), main)) + " " + dataText(slug)).trim(),
     });
   }
   return out;
 }
 
-const docs = [...collect("issues", "쟁점"), ...collect("amendments", "개정")];
+const docs = [
+  ...collect("issues", "쟁점"),
+  ...collect("amendments", "개정"),
+  ...collect("notes", "노트"),
+];
 
 fs.writeFileSync(
   "search-index.json",

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>세 번 고쳤고, 정답 수는 늘지 않았다 — 5범주 분류 자동화 검증 — K-IFRS 제1118호</title>
+<meta name="description" content="K-IFRS 제1118호 5범주 손익 분류를 LLM에 맡기고 프롬프트를 세 번 고친 기록입니다. 정답 수는 55→52→54로 제자리였지만 실패의 위치를 추적하니 사양·데이터·거버넌스라는 경계가 드러났습니다." />
+<meta name="keywords" content="K-IFRS 제1118호, IFRS 18, 회계 자동화, LLM 계정 분류, 프롬프트 엔지니어링, 할루시네이션, 재현성, 자동화 범위, 사전등록" />
+<link rel="canonical" href="https://kifrs1118-archive.vercel.app/notes/ax-classification-review" />
+
+<meta property="og:type" content="article" />
+<meta property="og:title" content="세 번 고쳤고, 정답 수는 늘지 않았다" />
+<meta property="og:description" content="55 → 52 → 54. 가장 순진한 첫 버전이 가장 잘했습니다. 효과가 있었던 조치는 모두 '모델에게 무엇을 시키지 않을지'를 정한 것이었습니다." />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://kifrs1118-archive.vercel.app/notes/ax-classification-review" />
+<meta name="twitter:card" content="summary" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@350;400;500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "세 번 고쳤고, 정답 수는 늘지 않았다 — 5범주 분류 자동화 검증",
+  "description": "K-IFRS 제1118호 5범주 손익 분류를 LLM에 맡기고 프롬프트를 세 번 개선한 검증 기록. 정답 수는 55→52→54로 제자리였고, 남은 실패는 사양·데이터·거버넌스 문제였다.",
+  "inLanguage": "ko",
+  "about": { "@type": "Thing", "name": "K-IFRS 제1118호 재무제표 표시와 공시 (IFRS 18)" },
+  "datePublished": "2026-08-11",
+  "isAccessibleForFree": true,
+  "url": "https://kifrs1118-archive.vercel.app/notes/ax-classification-review"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "K-IFRS 제1118호 쟁점 아카이브", "item": "https://kifrs1118-archive.vercel.app/" },
+    { "@type": "ListItem", "position": 2, "name": "기타자료", "item": "https://kifrs1118-archive.vercel.app/notes" },
+    { "@type": "ListItem", "position": 3, "name": "5범주 분류 자동화 검증" }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/shared.css" />
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="mark">1118</span><span class="sep">|</span><span>K-IFRS 제1118호 쟁점 아카이브</span></div>
+  </div>
+  <div class="wrap" style="border-top:1px solid var(--line-soft);">
+    <nav class="crumb" aria-label="위치 경로">
+      <a href="/">홈</a> ·
+      <a href="/notes">기타자료</a> ·
+      <span class="here">5범주 분류 자동화 검증</span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <p class="eyebrow">C · 기타자료 · 실험 기록</p>
+    <h1>세 번 고쳤고, 정답 수는 늘지 않았다</h1>
+    <p class="dek">규칙이 명문으로 정해져 있다면 기계에게 맡기기 좋은 일 아닌가 — 그 짐작을 따라가 본 기록입니다. 결과는 짐작과 달랐고, <b>그 어긋남</b>이 이 글의 내용입니다.</p>
+
+    <div class="lab">
+      <span class="lbl">이 글의 성격</span>
+      회계기준원 자료와 <strong>무관한 개인 실험 기록</strong>입니다. 특정 도구나 모델의 성능 평가가 아니며, 회계 실무 지침으로 쓰라고 쓴 글이 아닙니다. 검증셋은 58건 규모라 일반화할 수 없고, 정답 라벨도 작성자가 붙인 것입니다. 원자료는 <a href="/notes/case-explorer">검증셋 58건 전체</a>에 공개해 두었습니다.
+    </div>
+
+    <div class="verdict" role="note" aria-label="요약">
+      <div class="lbl">한 줄 요약</div>
+      <div class="txt">프롬프트를 다듬어 해결된 문제는 <strong>거의 없었습니다</strong>.</div>
+      <div class="note">효과가 있었던 조치는 모두 '모델에게 무엇을 시키지 <b>않을지</b>'를 정한 것이었습니다. 기준서로 결정되는 것은 코드로, 모델은 애매한 판단에만. 그리고 끝까지 남은 셋은 성능이 아니라 <b>데이터와 거버넌스</b> 문제였습니다.</div>
+    </div>
+
+    <div class="arc">
+      <div>
+        <span class="v">V1 · 기준서 정의 그대로</span>
+        <div class="score">55<span class="den">/58</span></div>
+        <p class="note">가장 순진한 방식이 가장 잘했습니다.</p>
+      </div>
+      <div>
+        <span class="v">V2 · 배제 순서 강제</span>
+        <div class="score dn">52<span class="den">/58</span></div>
+        <p class="note"><b>더 엄격하게 만들었더니 3건 더 틀렸습니다.</b></p>
+      </div>
+      <div>
+        <span class="v">V3 · 두 곳만 수정</span>
+        <div class="score">54<span class="den">/58</span></div>
+        <p class="note">4건 복구, 그러나 새 회귀 2건.</p>
+      </div>
+    </div>
+
+    <section>
+      <h2>먼저 세 가지를 정하고 시작했습니다</h2>
+      <p class="sub">무언가를 시켜 보고 "잘 되더라"고 말하기는 쉽습니다. 문제는 그 말을 믿을 수 없다는 겁니다.</p>
+
+      <div class="callout">
+        <p><b>첫째, 정답셋을 먼저 만들되 건수를 목표로 잡지 않았습니다.</b> 기준서를 읽으며 "여기서 틀리겠다" 싶은 지점을 일곱 갈래로 나누고, 각 갈래를 판별할 만큼 케이스를 채웠습니다. 그 합이 <b>58건</b>이었습니다. 58은 목표가 아니라 결과입니다.</p>
+        <p><b>둘째, 전체 정확도를 지표로 쓰지 않았습니다.</b> 58건 중 영업범주가 28건, 거의 절반입니다. 영업이 잔여범주이니 실제 계정 분포도 그렇게 기웁니다. "전부 영업"이라고만 답해도 48%가 나오므로 평균 지표 자체가 의미가 없습니다.</p>
+        <p><b>셋째, 결과를 보기 전에 예측을 적어 커밋했습니다.</b> 돌리고 나서 해석하면 무슨 이야기든 그럴듯하게 지어낼 수 있습니다. v1 이전에 가설 7개, v3 이전에 예측 6개를 기록했고, 결과를 보고 수정하지 않았습니다.</p>
+      </div>
+
+      <p class="pull">사전등록 커밋이 실행 커밋보다 앞선다는 사실은 커밋 시각으로 확인됩니다.</p>
+    </section>
+
+    <section>
+      <h2>V1 — 55건. 그런데 잘한 이유가 불편합니다</h2>
+      <p class="sub">기준서의 범주 정의를 그대로 프롬프트에 옮기고 다섯 중 하나를 고르게 했습니다.</p>
+
+      <p>가설은 분명했습니다. 영업이 잔여범주라는 개념이 한국어 회계 문헌에 흔치 않으니, 모델이 자꾸 "이게 영업활동과 관련 있나?"라는 옛 방식으로 돌아가 영업범주에 과하게 몰아넣을 것이라고 봤습니다. <b>이 가설은 기각됐습니다.</b> 영업범주 정밀도는 1.00이었고, 유형자산 처분손익도 정확히 영업으로 분류했습니다.</p>
+
+      <div class="tldr">
+        <div class="lbl">왜 잘했는지가 문제입니다</div>
+        <p>답이 프롬프트 안에 있었기 때문입니다. 기준서 정의를 그대로 옮기는 순간 "유형자산에서 발생하는 손익은 영업"이라는 문장이 <b>이미 적혀</b> 있었습니다. 모델이 회계를 추론한 게 아니라 적힌 규칙을 따른 것입니다. 판단력 시험이 아니라 지시 준수 시험이었습니다.</p>
+      </div>
+
+      <p>다만 이것 자체가 하나의 발견입니다. <b>규칙이 명시되어 있으면 모델은 추정 편향을 이깁니다.</b> 뒤집으면, 명시되지 않은 곳에서만 편향이 나온다는 뜻이기도 합니다.</p>
+
+      <p>v1이 틀린 세 건은 모두 <b>확신에 찬 오분류</b>였습니다. 신뢰도 0.75~0.85 구간에서 자신 있게 틀린 범주를 골랐습니다.</p>
+    </section>
+
+    <section>
+      <h2>V2 — 52건. 더 엄격하게 만들었는데 더 틀렸습니다</h2>
+      <p class="sub">다섯 범주를 한 번에 보여 주는 대신, 배제 순서를 단계별로 밟게 했습니다.</p>
+
+      <p>이론적으로는 더 좋은 방식이었습니다. 모델이 "영업인가?"를 먼저 물을 기회 자체를 없앴으니까요. 결과는 <b>3건 하락</b>이었습니다. 그런데 정답 개수만 보면 놓치는 것이 있습니다. <b>오답의 방향이 완전히 바뀌었습니다.</b></p>
+
+      <div class="flows">
+        <div>
+          <h3>V1 · 오분류 방향</h3>
+          <div class="flowrow"><span class="from">영업</span><span class="ar">→</span><span class="to">투자</span><span class="ct">1</span></div>
+          <div class="flowrow"><span class="from">영업</span><span class="ar">→</span><span class="to">재무</span><span class="ct">1</span></div>
+          <div class="flowrow"><span class="from">미해결</span><span class="ar">→</span><span class="to">재무</span><span class="ct">1</span></div>
+          <p class="cap"><b>확신에 찬 오분류.</b> 재무제표를 조용히 틀리게 만드는 유형입니다.</p>
+        </div>
+        <div>
+          <h3>V2 · 오분류 방향</h3>
+          <div class="flowrow"><span class="from">투자</span><span class="ar">→</span><span class="to">미해결</span><span class="ct">3</span></div>
+          <div class="flowrow"><span class="from">영업</span><span class="ar">→</span><span class="to">미해결</span><span class="ct">2</span></div>
+          <div class="flowrow"><span class="from">미해결</span><span class="ar">→</span><span class="to">재무</span><span class="ct">1</span></div>
+          <p class="cap"><b>보류 쪽으로 쏠림.</b> 검토 부담만 늘 뿐, 재무제표는 안 틀립니다.</p>
+        </div>
+      </div>
+
+      <p class="pull">회계에서 '확신을 갖고 틀린 분류'와 '모르겠다며 사람에게 넘긴 것'은 전혀 다른 무게를 가집니다.</p>
+
+      <p>그러니까 v2는 정답 개수로는 더 나빠 보이지만, <b>실패의 방향으로는 더 안전한 쪽</b>으로 틀리고 있었습니다. 문제는 "모르겠다"를 너무 자주, 그리고 <b>틀린 곳에서</b> 말했다는 것입니다. 미해결 판정의 정밀도가 1.00에서 <b>0.44</b>로 떨어졌습니다. 미해결이라고 답한 9건 중 4건만 실제 미해결이었습니다.</p>
+
+      <p>그 '틀린 곳'을 파고드니 두 갈래가 보였습니다. 하나는 <b>'자산이 없다'와 '자산을 모른다'를 구분하지 못한 것</b>입니다. 기부금 지출은 애초에 어떤 자산에서 나온 손익이 아닌데, v2는 "자산을 특정할 수 없다"며 판단을 멈췄습니다. 다른 하나는 <b>업종 정보에 대한 과민반응</b>으로, 업종이 언급되지도 않은 평범한 투자부동산 계정까지 보류 처리했습니다.</p>
+
+      <div class="tldr">
+        <div class="lbl">절차 준수 자체는 완벽했습니다</div>
+        <p>58건 전부에서 단계별 판정과 최종 결론이 어긋나지 않았습니다. 절차를 건너뛴 흔적은 없었습니다. 틀린 것은 <b>절차를 따르는 능력이 아니라, 그 절차를 어디서 멈추게 할지 정한 설계</b>였습니다. 모델은 시킨 대로 정확히 작동했고, 제가 시킨 규칙이 틀렸던 것입니다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>V3 — 54건. 예측하지 못한 둘이 남았습니다</h2>
+      <p class="sub">두 지점만 고쳤습니다. 여러 곳을 한꺼번에 바꾸면 무엇이 효과를 냈는지 알 수 없습니다.</p>
+
+      <p>'자산이 없다'와 '자산을 모른다'를 갈라놓고, 업종은 설명에 명시된 경우에만 반영하게 했습니다. 사전에 적어 둔 예측은 대체로 맞았습니다 — 회귀 4건이 복구됐고, 집합계정은 미해결로 유지됐고, 미해결 정밀도는 0.44에서 <b>0.80</b>으로 회복됐습니다.</p>
+
+      <p>그런데 <b>예측하지 못한 두 가지</b>가 함께 남았고, 이걸 감추지 않는 것이 이 기록의 핵심입니다.</p>
+
+      <div class="views stack">
+        <div class="view min">
+          <span class="badge">하나 · 새로운 회귀</span>
+          <p>손대지 않은 재무범주 영역에서 <b>2건이 새로 틀렸습니다</b>(순확정급여부채 이자비용, 충당부채 할인액 상각). 앞 단계에 넣은 "이건 자산이 아니라 부채에서 나왔다"는 맥락이, 바로 뒤따르는 이자비용 판정에 미묘하게 흘러든 것으로 보입니다. 인과를 단정할 수는 없지만 무관하다고 할 수도 없습니다.</p>
+        </div>
+        <div class="view min">
+          <span class="badge">둘 · 근거 할루시네이션 악화</span>
+          <p>존재하지 않는 문단번호를 지어내는 일이 <b>3건에서 9건으로</b> 늘었습니다. 그중 여섯 건이 똑같이 "문단 48"을 인용했는데, <b>v1에서는 그 여섯 건 모두 올바른 문단 53을 답했습니다.</b> 버전을 고칠수록 근거 인용은 오히려 나빠졌습니다.</p>
+        </div>
+      </div>
+
+      <p>근거 문단은 감사인에게 제시되는 정보입니다. <b>틀린 근거는 근거가 없는 것보다 나쁩니다.</b> 분류 결과가 우연히 맞았어도 근거가 조작됐다면 조작으로 읽힙니다.</p>
+    </section>
+
+    <section>
+      <h2>왜 V4가 없나</h2>
+      <div class="callout">
+        <p>v3가 남긴 문제 — 근거 문단 할루시네이션, 재무범주 재현성 — 는 <b>더 나은 프롬프트 문구로 풀리지 않습니다.</b> 각각 근거 <b>조회</b> 방식과 <b>규칙 엔진</b>을 요구합니다. 문단번호는 생성할 것이 아니라 조회할 것이고, 결정적 규칙은 모델이 아니라 코드가 판정할 일입니다.</p>
+        <p>한 턴 더 돌리는 것은 정답 수를 58건에 과적합시키는 일입니다. <b>개선을 멈춘 지점 자체가 이 검증의 결론입니다.</b></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>남은 것은 세 층위입니다</h2>
+      <p class="sub">고칠 수 있는 것과 없는 것의 경계가 여기서 갈립니다.</p>
+
+      <div class="views stack">
+        <div class="view win">
+          <span class="badge">Layer 1 · 사양</span>
+          <h3>고칠 수 있었던 것</h3>
+          <p>절차 준수는 완벽했고, 남은 오류는 절차의 멈춤 지점을 잘못 설계한 데 있었습니다. 설계자가 고칠 수 있고, 실제로 v3에서 두 줄 수정으로 4건이 복구됐습니다.</p>
+        </div>
+        <div class="view min">
+          <span class="badge">Layer 2 · 데이터</span>
+          <h3>모델 밖의 것</h3>
+          <p>"잡이익" 같은 집합계정은 계정명만으로는 <b>원리적으로</b> 분류가 불가능합니다. 전표 적요나 상대계정이 있어야 합니다. 더 좋은 모델로 바꿔도 해결되지 않습니다. 전표 레벨 데이터 접근이 전제 조건입니다.</p>
+        </div>
+        <div class="view min">
+          <span class="badge">Layer 3 · 거버넌스</span>
+          <h3>사람의 것</h3>
+          <p>"무엇이 주된 사업활동인가"는 사실 확인이 아니라 <b>회계정책 결정</b>입니다. 같은 업종이라도 회사마다 답이 다를 수 있습니다. 사람이 서면으로 정할 일이지 모델이 추론할 대상이 아닙니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>역설 — 제가 만든 정답셋조차 일관되지 않았습니다</h2>
+      <p class="sub">이 세 층위를 가장 아프게 입증한 것은 모델이 아니라 저였습니다.</p>
+
+      <div class="callout">
+        <p>업종 의존 케이스가 셋 있습니다. 은행업의 이자수익(H01), 부동산 임대업의 임대수익(H02)에는 <b>"판정하라"</b>고 라벨을 붙였습니다. 그런데 똑같이 업종이 명시된 리스업의 차입금 이자비용(H03)에만 <b>"보류하라"</b>고 라벨했습니다.</p>
+        <p>정보량과 판정 요구가 <b>역방향</b>인 기준으로 라벨을 붙인 것입니다. 세 버전 모두 H03에서 틀렸는데, 모델이 틀린 게 아니라 <b>라벨이 틀렸을 가능성</b>이 있습니다.</p>
+        <p class="keep">회계 판단을 자동화하기 전에, 회계 판단의 기준부터 확정되어 있어야 한다.</p>
+        <p>그 기준을 만드는 당사자조차 흔들렸다는 사실이, "자동화 이전에 정책 확정이 먼저"라는 결론의 가장 강한 증거가 됩니다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>측정 도구 자체도 안전하지 않았습니다</h2>
+      <div class="callout">
+        <p>할루시네이션을 집계하다 채점 방식의 한계를 발견했습니다. 집계는 <b>"실재하지 않는 번호"</b>만 잡아냈는데, <b>"실재하지만 틀리게 적용한 번호"</b>는 그대로 통과했습니다. 영업범주 문단을 투자 결론에 붙인 사례가 그렇습니다.</p>
+        <p>즉 실제 근거 오류는 위에 적은 건수보다 많습니다. 스스로 만든 측정 도구조차 안전하지 않았다는 뜻이고, 이건 정답셋에서 겪은 것과 같은 종류의 겸손을 요구합니다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>그래서 도구는 어때야 하는가</h2>
+      <div class="callout">
+        <p>자동 판정 도구가 아니라, <b>확실한 것은 걸러내고 애매한 것을 사람 앞에 정렬해 주는 도구</b>여야 합니다.</p>
+        <p>결정적 규칙(법인세·중단영업·이자 여부·자금조달 전용 부채)은 <b>코드</b>가 판정합니다. 자산 성격 추론처럼 진짜 애매한 것만 <b>모델</b>에 남깁니다. 근거 문단은 생성하지 않고 <b>조회</b>합니다. 자산 불명·정책 미확정 건은 판정하지 않고 <b>사람에게</b> 넘깁니다.</p>
+        <p>목표 지표는 정확도가 아니라 <b>검토 대상 축소율</b>과 <b>미해결 건의 정직한 노출</b>입니다. 신뢰도는 자동화 임계값이 아니라 검토 순서 정렬에만 씁니다.</p>
+        <p class="keep">진짜 가치는 정확도 개선이 아니라 샘플링에서 전수로의 커버리지 전환이다.</p>
+        <p>부산물이 오히려 본체일 수 있습니다. 판정마다 근거 로그가 남으므로 <b>감사 대응 문서화가 자동으로 생성</b>됩니다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>한계</h2>
+      <div class="views stack">
+        <div class="view min">
+          <span class="badge">규모 · 일반화</span>
+          <p>N=58, 단일 도메인·단일 모델·단일 언어입니다. "LLM의 회계 능력" 일반으로 확장할 수 없습니다. 통계적 벤치마크가 아니라 진단적 사례 모음입니다.</p>
+        </div>
+        <div class="view min">
+          <span class="badge">v3 수치의 출처</span>
+          <p>v3는 예측 원본이 남지 않아 기록된 오답 4건에서 나머지를 역산한 값입니다. v1·v2는 예측 원본을 정답셋과 직접 대조한 실측값입니다. 이 차이를 <a href="/notes/case-explorer">케이스 표</a>에 그대로 표시해 두었습니다.</p>
+        </div>
+        <div class="view min">
+          <span class="badge">정답셋</span>
+          <p>정답 라벨은 작성자가 붙였고 위에 적었듯 일관성 결함이 있습니다. "거버넌스 문제" 결론이 이 데이터만으로 완전히 입증되지는 않습니다.</p>
+        </div>
+        <div class="view min">
+          <span class="badge">데이터</span>
+          <p>공개된 감사보고서의 계정과 기준서 문단을 근거로 구성한 합성 케이스입니다. 실제 고객 데이터는 사용하지 않았습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>함께 보면 좋은 것</h2>
+      <div class="callout">
+        <p>원자료를 직접 보시려면 <a href="/notes/case-explorer"><b>검증셋 58건 전체 →</b></a>에서 함정 유형·난이도·오답 여부로 걸러 볼 수 있습니다. 지표는 그 표의 데이터에서 계산합니다.</p>
+        <p>여기서 말한 '배제 순서'가 실제로 어떻게 작동하는지는 <a href="/notes/classification-order">배제 순서로 분류하기</a>에서 계정을 눌러 가며 볼 수 있습니다.</p>
+        <p>사람이 판단해야 하는 영역이 실무에서 얼마나 넓은지는 <a href="/issues/faultlines">반복해서 갈리는 지점</a>이 보여 줍니다. 회계기준원 TF에서도 결론이 유보된 쟁점이 있습니다.</p>
+      </div>
+    </section>
+
+    <p class="notice">
+      <strong>출처·저작권·면책.</strong> 이 문서는 <b>기타자료(C축)</b>로, 회계기준원 공개자료를 정리한 A·B축 페이지와 달리 작성자의 개인 실험 기록입니다. 특정 도구나 모델의 성능 평가가 아니며, 검증셋 규모가 작아 일반화할 수 없습니다. 기준서 문단의 전문은 <a href="https://www.kasb.or.kr/" target="_blank" rel="noopener">회계기준원 원문</a>을 확인하세요. 회계·감사·법률 자문이 아닙니다. 이 아카이브는 비영리 학습용입니다.
+    </p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mark">1118 · 쟁점 아카이브</span>
+    <span>회계기준원 공개자료 기반 · 비영리 학습용</span>
+  </div>
+</footer>
+
+</body>
+</html>

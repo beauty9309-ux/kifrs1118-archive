@@ -70,8 +70,12 @@
       '<p class="s-count">' + hits.length + "건</p>" +
       hits.map(function (x) {
         var d = x.d;
+        // 배지 색 — 개정(A)은 앰버, 기타자료(C)는 코럴, 나머지 쟁점(B)은 초록
+        var badge = d.c === "개정" ? "amend"
+          : (d.c === "노트" || d.c === "실험" || d.c === "데이터") ? "note"
+          : "issue";
         return '<div class="item">' +
-          '<span class="cat ' + (d.c === "개정" ? "amend" : "issue") + '">' + d.c + "</span>" +
+          '<span class="cat ' + badge + '">' + d.c + "</span>" +
           '<a class="t" href="' + d.u + '">' + mark(d.t, terms) + "</a>" +
           '<span class="meta">' + d.w.replace(/-/g, ".") + "</span>" +
           '<p class="s-snip">' + mark(snippet(d.b, terms), terms) + "</p>" +

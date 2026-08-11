@@ -40,6 +40,7 @@
     --paper:#F7F8F6; --surface:#FFFFFF; --line:#E4E7EC; --line-soft:#EEF0F2;
     --accent:#0F6E56; --accent-ink:#0A4C3B; --accent-tint:#E7F1EC;
     --amber-ink:#7A4B12; --amber-tint:#FBF0DC;
+    --coral-ink:#8A3A1D; --coral-tint:#F7E4DA;
     --slate:#54607A; --slate-tint:#EEF0F4;
   }
   *{box-sizing:border-box;}
@@ -100,6 +101,20 @@
   .chip{font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:500; color:var(--slate); background:var(--slate-tint); padding:3px 9px; border-radius:100px;}
   .axis .go{margin-top:auto; font-size:14.5px; font-weight:500;}
 
+  /* 기타자료(C) — A·B와 근거의 성격이 다르므로 축 카드와 나란히 두지 않고 아래에 따로 붙인다 */
+  .axis-note{
+    display:block; margin-top:18px; background:var(--coral-tint); border:1px solid #E9C9B8;
+    border-radius:16px; padding:20px 24px; transition:border-color .15s ease;
+  }
+  .axis-note:hover{border-color:#DDB39C; text-decoration:none;}
+  .axis-note .k{
+    font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:600;
+    letter-spacing:0.04em; color:var(--coral-ink); display:block; margin-bottom:8px;
+  }
+  .axis-note h3{font-family:"Noto Serif KR",serif; font-size:18px; font-weight:600; margin:0 0 8px; color:#6B3418;}
+  .axis-note p{font-size:14.5px; color:#7A4930; line-height:1.66; margin:0 0 12px;}
+  .axis-note .go{font-size:14px; font-weight:500; color:var(--coral-ink);}
+
   /* Feed */
   .feed{display:flex; flex-direction:column;}
   .item{
@@ -114,6 +129,7 @@
   }
   .cat.issue{color:var(--accent-ink); background:var(--accent-tint);}
   .cat.amend{color:var(--amber-ink); background:var(--amber-tint);}
+  .cat.note{color:var(--coral-ink); background:var(--coral-tint);}
   .item .t{font-size:16.5px; color:var(--ink); line-height:1.5;}
   .item a.t:hover{color:var(--accent);}
   .item .meta{font-size:13px; color:var(--muted); white-space:nowrap;}
@@ -188,6 +204,7 @@
     <nav class="navlinks" aria-label="주요 메뉴">
       <a href="/amendments">개정 지도</a>
       <a href="/issues">쟁점 해설</a>
+      <a href="/notes">기타자료</a>
       <a href="/about">소개</a>
     </nav>
   </div>
@@ -243,6 +260,13 @@
           <span class="go">쟁점 해설 보기 →</span>
         </a>
       </div>
+
+      <a class="axis-note" href="/notes">
+        <span class="k">C · 기타자료</span>
+        <h3>근거가 회계기준원 자료가 아닌 글은 여기 따로 둡니다</h3>
+        <p>위 두 축은 회계기준원 공개자료만을 근거로 씁니다. 그 규칙을 지키려면, 기준서를 읽고 스스로 정리한 글이나 실험 기록은 같은 자리에 두면 안 됩니다. 쟁점을 읽기 전에 보면 좋은 <b>분류의 기본 순서</b>도 여기 있습니다.</p>
+        <span class="go">기타자료 보기 →</span>
+      </a>
     </div>
   </section>
 
@@ -252,6 +276,21 @@
       <h2>최근 업데이트</h2>
 
       <div class="feed">
+        <div class="item">
+          <span class="cat note">노트</span>
+          <a class="t" href="/notes/classification-order">배제 순서로 분류하기 — 영업은 정의된 범주가 아니다</a>
+          <span class="meta">2026.8.11</span>
+        </div>
+        <div class="item">
+          <span class="cat note">실험</span>
+          <a class="t" href="/notes/ax-classification-review">세 번 고쳤고, 정답 수는 늘지 않았다 — 5범주 분류 자동화 검증</a>
+          <span class="meta">2026.8.11</span>
+        </div>
+        <div class="item">
+          <span class="cat note">데이터</span>
+          <a class="t" href="/notes/case-explorer">검증셋 58건 전체 — 프롬프트 세 버전의 판정 대조</a>
+          <span class="meta">2026.8.11</span>
+        </div>
         <div class="item">
           <span class="cat issue">정리</span>
           <a class="t" href="/issues/faultlines">1118호에서 반복해서 갈리는 지점 — 쟁점 13건 횡단 정리</a>

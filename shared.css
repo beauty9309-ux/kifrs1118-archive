@@ -20,6 +20,7 @@ body{
 }
 .skip{position:absolute; left:-9999px; top:0; background:var(--ink); color:#fff; padding:10px 16px; z-index:10; border-radius:0 0 8px 0;}
 .skip:focus{left:0;}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
 .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
 /* 표처럼 넓은 콘텐츠 전용 — 본문 760px 밖으로 넓힌다 */
 .wrap.wide{max-width:1180px;}
@@ -201,8 +202,195 @@ footer{border-top:1px solid var(--line); background:var(--surface); padding:28px
 footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;}
 footer .mark{font-family:"JetBrains Mono",monospace; font-weight:600; color:var(--ink-soft);}
 
+/* ── 기타자료(C축) 전용 ──────────────────────────────
+   A·B는 회계기준원 공개자료가 근거지만 C축은 개인 학습·실험 산출물이다.
+   출처의 성격이 다르므로 코럴 톤으로 시각적으로 구분한다 — 초록(회계기준원 근거)과 섞지 않는다. */
+
+/* 섹션 성격 고지 배너. 기타자료 페이지 최상단에 반드시 넣는다. */
+.lab{
+  background:var(--coral-tint); border:1px solid #E9C9B8; border-radius:14px;
+  padding:16px 20px; margin:24px 0 8px; font-size:14px; color:#6B3418; line-height:1.7;
+}
+.lab .lbl{
+  font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:600;
+  letter-spacing:0.08em; color:var(--coral-ink); display:block; margin-bottom:5px;
+}
+.lab strong{color:var(--coral-ink); font-weight:600;}
+.cat.note{color:var(--coral-ink); background:var(--coral-tint);}
+
+/* 범주 배지 — .facts/.amend-table/.commentary 밖에서도 쓰기 위한 베이스 */
+.sieve .cat,.pair .cat,.flip .cat,.lede-cat{
+  display:inline-block; font-family:"JetBrains Mono",monospace; font-size:12px;
+  font-weight:600; padding:2px 8px; border-radius:100px; vertical-align:1px;
+}
+.cat.tax{color:#4A3A6B; background:#EDE9F4;}
+.cat.unk{color:var(--muted); background:var(--surface); border:1px dashed var(--line);}
+
+/* BEFORE/AFTER — 정의 방향이 뒤집힌 것을 나란히 보인다 */
+.flip{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0 6px;}
+.flip > div{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px;}
+.flip .era{
+  font-family:"JetBrains Mono",monospace; font-size:11.5px; letter-spacing:0.08em;
+  color:var(--muted); display:block; margin-bottom:8px;
+}
+.flip h3{font-family:"Noto Serif KR",serif; font-size:17px; font-weight:600; margin:0 0 14px; color:var(--ink);}
+.flip .row{
+  border:1px solid var(--line); border-radius:8px; padding:8px 12px;
+  margin-bottom:6px; font-size:14px; color:var(--ink-soft); background:var(--paper);
+}
+.flip .row.defined{border-color:#BFE0D2; background:var(--accent-tint); color:var(--accent-ink); font-weight:500;}
+.flip .row.residual{border-style:dashed; border-color:#E9C9B8; background:var(--coral-tint); color:var(--coral-ink); font-weight:500;}
+.flip .ask{font-size:13.5px; color:var(--muted); margin:12px 0 0; line-height:1.6;}
+.flip .ask b{color:var(--ink-soft); font-weight:500;}
+
+/* 배제 체 — 계정을 고르면 네 관문을 차례로 통과시킨다 */
+.sieve{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin:18px 0 6px;}
+.sieve-head{padding:18px 22px; border-bottom:1px solid var(--line-soft);}
+.sieve-head p{margin:0; font-size:14px; color:var(--muted); line-height:1.65;}
+.chips{display:flex; flex-wrap:wrap; gap:8px; padding:16px 22px; border-bottom:1px solid var(--line-soft); background:var(--paper);}
+.chip{
+  font-family:"Noto Sans KR",system-ui,sans-serif; font-size:13.5px; font-weight:400;
+  background:var(--surface); border:1px solid var(--line); color:var(--ink-soft);
+  padding:6px 13px; border-radius:100px; cursor:pointer; line-height:1.4;
+}
+.chip:hover{border-color:var(--accent); color:var(--accent);}
+.chip[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff;}
+
+.gates{padding:6px 22px 16px;}
+.gate{
+  display:grid; grid-template-columns:30px 1fr auto; gap:14px; align-items:start;
+  padding:13px 0; border-bottom:1px solid var(--line-soft);
+}
+.gate:last-child{border-bottom:none;}
+.gate .n{
+  font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:600; color:var(--muted);
+  border:1px solid var(--line); width:26px; height:26px; border-radius:100px;
+  display:grid; place-items:center; background:var(--surface);
+}
+.gate .q{font-size:14.5px; color:var(--ink); line-height:1.6;}
+.gate .q b{font-weight:500;}
+.gate .why{display:block; font-size:13px; color:var(--muted); margin-top:3px; min-height:1.3em; line-height:1.6;}
+.gate .v{
+  font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:600;
+  padding:2px 9px; border-radius:100px; color:var(--muted);
+  background:var(--surface); border:1px solid var(--line); white-space:nowrap;
+}
+.gate.idle{opacity:.45;}
+.gate.pass .n{background:var(--slate-tint); color:var(--slate); border-color:#D9DEE7;}
+.gate.pass .v{color:var(--slate); background:var(--slate-tint); border-color:#D9DEE7;}
+.gate.stop .n{background:var(--accent); color:#fff; border-color:var(--accent);}
+.gate.stop .v{color:var(--accent-ink); background:var(--accent-tint); border-color:#BFE0D2;}
+.gate.stop .q b{color:var(--accent-ink);}
+
+.sieve-result{
+  margin:0 22px 20px; border:1px solid var(--line); border-radius:12px;
+  background:var(--paper); padding:16px 18px; display:flex; gap:14px;
+  align-items:flex-start; flex-wrap:wrap;
+}
+.sieve-result.empty{border-style:dashed; color:var(--muted); font-size:14px; display:block;}
+.sieve-result .txt{flex:1 1 240px; font-size:14.5px; color:var(--ink-soft); margin:0; line-height:1.68;}
+.sieve-result .txt strong{color:var(--ink); font-weight:500;}
+
+/* 계정명은 같은데 답이 갈리는 짝 */
+.pair{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin:12px 0;}
+.pair .head{
+  padding:11px 20px; border-bottom:1px solid var(--line-soft); background:var(--paper);
+  font-size:14.5px; font-weight:500; color:var(--ink);
+}
+.pair .body{display:grid; grid-template-columns:1fr 1fr;}
+.pair .body > div{padding:16px 20px;}
+.pair .body > div:first-child{border-right:1px solid var(--line-soft);}
+.pair .body p{font-size:14px; color:var(--ink-soft); margin:8px 0 0; line-height:1.65;}
+
+/* ── C 기타자료 · 검증 기록 전용 ─────────────────── */
+
+/* 버전 3개를 나란히 — 점수가 오르지 않았다는 것이 요점이므로 하락도 같은 크기로 보인다 */
+.arc{display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface); margin:18px 0 6px;}
+.arc > div{padding:20px 22px; border-right:1px solid var(--line-soft);}
+.arc > div:last-child{border-right:none;}
+.arc .v{font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:600; letter-spacing:0.08em; color:var(--muted); display:block; margin-bottom:10px;}
+.arc .score{font-family:"Noto Serif KR",serif; font-size:38px; font-weight:700; line-height:1; color:var(--ink);}
+.arc .score .den{font-size:16px; font-weight:500; color:var(--muted);}
+.arc .score.dn{color:var(--coral-ink);}
+.arc .score.up{color:var(--accent-ink);}
+.arc .note{font-size:13px; color:var(--ink-soft); margin:10px 0 0; line-height:1.6;}
+.arc .note b{font-weight:500;}
+
+/* 오분류 방향 — 같은 오답 수라도 방향이 다르면 실무 무게가 다르다 */
+.flows{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0 6px;}
+.flows > div{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px;}
+.flows h3{font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:600; letter-spacing:0.06em; color:var(--muted); margin:0 0 12px;}
+.flowrow{display:grid; grid-template-columns:1fr auto 1fr auto; gap:8px; align-items:center; font-size:13.5px; padding:5px 0;}
+.flowrow .from{text-align:right; color:var(--ink-soft);}
+.flowrow .ar{font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--muted);}
+.flowrow .to{color:var(--ink); font-weight:500;}
+.flowrow .ct{font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:600; color:var(--coral-ink); text-align:right;}
+.flows .cap{margin:12px 0 0; padding-top:11px; border-top:1px solid var(--line-soft); font-size:12.5px; color:var(--muted); line-height:1.6;}
+.flows .cap b{color:var(--coral-ink); font-weight:600;}
+
+/* 데이터 표 — .amend-table 보다 좁은 지표·케이스용 */
+.dtable{width:100%; border-collapse:collapse; font-size:14px; background:var(--surface); min-width:560px;}
+.dtable th{text-align:left; font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:600; letter-spacing:0.06em; color:var(--muted); padding:10px 13px; border-bottom:1px solid var(--line); white-space:nowrap;}
+.dtable td{padding:11px 13px; border-bottom:1px solid var(--line-soft); vertical-align:top; color:var(--ink-soft); line-height:1.6;}
+.dtable tr:last-child td{border-bottom:none;}
+.dtable td.k{color:var(--ink); font-weight:500;}
+.dtable td.n{font-family:"JetBrains Mono",monospace; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
+.dtable td.n.worse{color:var(--coral-ink); font-weight:600;}
+.dtable td.n.better{color:var(--accent-ink); font-weight:600;}
+.dtable tr.hi td{background:var(--coral-tint);}
+
+/* 케이스 탐색기 */
+.casebar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0 14px;}
+.casebar .lbl{font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:0.1em; color:var(--muted); margin-left:6px;}
+.casebar .lbl:first-child{margin-left:0;}
+.casebar input[type="search"]{
+  flex:0 0 210px; background:var(--surface); border:1px solid var(--line); border-radius:100px;
+  padding:7px 14px; color:var(--ink); font-family:"Noto Sans KR",system-ui,sans-serif; font-size:13.5px;
+}
+.casebar .count{font-family:"JetBrains Mono",monospace; font-size:12.5px; color:var(--muted); margin-left:auto; white-space:nowrap;}
+.casebar .count b{color:var(--ink);}
+
+.casetable{width:100%; border-collapse:collapse; font-size:13.5px; background:var(--surface); min-width:940px;}
+.casetable th{
+  text-align:left; font-family:"JetBrains Mono",monospace; font-size:10.5px; font-weight:600;
+  letter-spacing:0.06em; color:var(--muted); padding:10px 12px; border-bottom:1px solid var(--line);
+  white-space:nowrap; background:var(--paper);
+}
+.casetable td{padding:10px 12px; border-bottom:1px solid var(--line-soft); vertical-align:top;}
+.casetable tr.crow{cursor:pointer;}
+.casetable tr.crow:hover td{background:var(--paper);}
+.casetable tr.crow.diverge td:first-child{box-shadow:inset 3px 0 0 var(--amber-ink);}
+.casetable td.cid{font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--muted);}
+.casetable td.cacct{max-width:250px;}
+.casetable td.cacct .a{font-weight:500; color:var(--ink);}
+.casetable td.cacct .d{font-size:12px; color:var(--muted); margin-top:2px; line-height:1.5;}
+.casetable td.ctrap{font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--muted); white-space:nowrap;}
+.casetable td.cv{white-space:nowrap;}
+.casetable .conf{display:block; font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--muted); margin-top:2px;}
+.casetable .val{font-size:13px; color:var(--ink-soft);}
+.casetable .val.gold{color:var(--ink); font-weight:600;}
+.casetable .val.wrong{color:var(--coral-ink); font-weight:600; background:var(--coral-tint); border-radius:100px; padding:2px 9px;}
+.casetable .na{font-family:"JetBrains Mono",monospace; color:var(--line); font-size:12px;}
+.casetable tr.cdetail td{background:var(--paper); font-size:13px; color:var(--ink-soft); line-height:1.7; padding:14px 16px 16px 46px;}
+.casetable tr.cdetail .tk{font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:600; color:var(--amber-ink); margin-right:8px;}
+.casetable .dots{display:inline-flex; gap:3px;}
+.casetable .dot{width:5px; height:5px; border-radius:100px; background:var(--line); display:inline-block;}
+.casetable .dot.on{background:var(--muted);}
+.caseempty{padding:28px 16px; text-align:center; color:var(--muted); font-size:14px;}
+
 /* Responsive */
 @media (max-width:640px){
+  .arc{grid-template-columns:1fr;}
+  .arc > div{border-right:none; border-bottom:1px solid var(--line-soft);}
+  .arc > div:last-child{border-bottom:none;}
+  .flows{grid-template-columns:1fr;}
+  .casebar input[type="search"]{flex:1 1 100%;}
+  .casebar .count{margin-left:0;}
+  .flip{grid-template-columns:1fr;}
+  .pair .body{grid-template-columns:1fr;}
+  .pair .body > div:first-child{border-right:none; border-bottom:1px solid var(--line-soft);}
+  .gate{grid-template-columns:26px 1fr; gap:10px;}
+  .gate .v{grid-column:2; justify-self:start;}
   body{font-size:16px;}
   h1{font-size:27px;}
   h2{font-size:20px;}
