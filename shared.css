@@ -7,7 +7,7 @@
   --paper:#F7F8F6; --surface:#FFFFFF; --line:#E4E7EC; --line-soft:#EEF0F2;
   --accent:#0F6E56; --accent-ink:#0A4C3B; --accent-tint:#E7F1EC;
   --amber-ink:#7A4B12; --amber-tint:#FBF0DC;
-  --coral-ink:#8A3A1D; --coral-tint:#F7E4DA;
+  --coral-ink:#96301F; --coral-tint:#F9D9D6;
   --slate:#54607A; --slate-tint:#EEF0F4;
 }
 *{box-sizing:border-box;}
@@ -208,8 +208,8 @@ footer .mark{font-family:"JetBrains Mono",monospace; font-weight:600; color:var(
 
 /* 섹션 성격 고지 배너. 기타자료 페이지 최상단에 반드시 넣는다. */
 .lab{
-  background:var(--coral-tint); border:1px solid #E9C9B8; border-radius:14px;
-  padding:16px 20px; margin:24px 0 8px; font-size:14px; color:#6B3418; line-height:1.7;
+  background:var(--coral-tint); border:1px solid #EBC1BC; border-radius:14px;
+  padding:16px 20px; margin:24px 0 8px; font-size:14px; color:#6E2D1C; line-height:1.7;
 }
 .lab .lbl{
   font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:600;
@@ -239,7 +239,7 @@ footer .mark{font-family:"JetBrains Mono",monospace; font-weight:600; color:var(
   margin-bottom:6px; font-size:14px; color:var(--ink-soft); background:var(--paper);
 }
 .flip .row.defined{border-color:#BFE0D2; background:var(--accent-tint); color:var(--accent-ink); font-weight:500;}
-.flip .row.residual{border-style:dashed; border-color:#E9C9B8; background:var(--coral-tint); color:var(--coral-ink); font-weight:500;}
+.flip .row.residual{border-style:dashed; border-color:#EBC1BC; background:var(--coral-tint); color:var(--coral-ink); font-weight:500;}
 .flip .ask{font-size:13.5px; color:var(--muted); margin:12px 0 0; line-height:1.6;}
 .flip .ask b{color:var(--ink-soft); font-weight:500;}
 
