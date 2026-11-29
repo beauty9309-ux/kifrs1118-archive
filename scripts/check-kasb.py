@@ -23,6 +23,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -45,11 +46,18 @@ KEYWORDS = ["1118", "재무제표 표시", "재무제표표시", "IFRS 18", "IFR
 MAX_DEEP = 6  # 한 번에 첨부 본문까지 열어 보는 'other' 글 수 상한
 
 
-def fetch(path, data=None):
-    req = urllib.request.Request(BASE + path, headers=UA,
-                                 data=urllib.parse.urlencode(data).encode() if data else None)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read()
+def fetch(path, data=None, tries=3):
+    """연결이 가끔 끊긴다(클라우드에서 Connection reset 관찰). 3번까지 다시 시도한다."""
+    body = urllib.parse.urlencode(data).encode() if data else None
+    for n in range(tries):
+        try:
+            req = urllib.request.Request(BASE + path, headers=UA, data=body)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except OSError:
+            if n == tries - 1:
+                raise
+            time.sleep(5 * (n + 1))
 
 
 def text_of(fragment):
