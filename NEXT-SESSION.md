@@ -1,4 +1,33 @@
-# 내일 이어서 — 착수 카드
+# 내일 이어서 — 착수 카드 (2026.11.30)
+
+## 지금 상태 (2026.11.29 세션 종료 시점)
+- **TF 5·6차 반영 완료·배포됨.** 새 쟁점 9개 + 외화미지급금(1차 유보 → 5차 재논의로 결론) 갱신. 쟁점 총 28건(확정 18·잠정 7·유보 3). `faultlines` 28건 기준으로 재작성.
+- **매일 밤 자동 감시 가동 중.** 클라우드 예약 작업 `kifrs1118 회계기준원 감시` — 매일 22:00 KST.
+  - 관리: https://claude.ai/code/routines/trig_01PCryTvAoMucfqc1rjtUwrV
+  - 절차: `.claude/skills/kasb-watch/SKILL.md` · 감지: `scripts/check-kasb.py` · 본 것 기록: `kasb-seen.json`
+  - TF 새 회의록 → 쟁점 초안 PR / 그 밖의 1118 자료 → 검토용 PR(병합=확인·폐기) / 없으면 아무것도 안 함.
+  - 시험 실행 통과(게시판 6곳 읽기). **PR 생성 단계는 아직 실전 미검증** — 첫 새 자료 때 확인. 실패 시 폰 푸시 알림.
+  - 환경 설정: Default 환경 네트워크에 `www.kasb.or.kr` 허용, Claude GitHub App 저장소 설치 — 둘 다 완료.
+- PR마다 GitHub Actions 저작권 검사(`copyright-check`) 실행.
+- 변환기: `scripts/hwpx2txt.py`(hwpx) · `scripts/hwp2txt.py`(옛 hwp, olefile 필요).
+
+## 내일 할 것
+1. **사용자가 말한 '추가 작업'** — 내용 먼저 듣기.
+2. **미결 질문: KARI 연구보고서 2건 검토 여부** (제정개정자료, 2025.7)
+   - 'IFRS 18 국내외 Non-GAAP 재무보고 현황'(MPM) — `issues/k1001-operating-profit-mpm`과 연결 가능
+   - 'IFRS 18에 따른 영업이익 변화의 영향'
+   - 회계기준원 연구보고서라 B축 근거로 쓸 수 있는지(교육자료 범주인지) 판단 필요. 아니면 C축.
+3. 22시 첫 정기 실행 결과 확인: `RemoteTrigger list_runs` → `get_run_log`.
+
+## 보류 중
+- **'재무제표에서의 불확실성 공시 – 사례' K-IFRS 개정 공개초안** — 1118호 관련 사례 1(문단 20)·2(41·42·B110), 요구사항 변경 없음. **확정 공표되면 A축 반영 검토.** 텍스트: `sources/ed-uncertainty-disclosure-examples.txt`
+- **Nick Anderson 투자자 세미나 자료집**(2026.10) — 슬라이드가 전부 이미지라 미검토(이 PC는 PDF 렌더링 라이브러리가 보안 정책으로 막힘). 사용자가 직접 훑어보기로.
+- `sources/standards/k1118-standard.txt` — 1118호 제정 기준서 본문 전체. 문단 요지 확인용.
+
+---
+
+# (이전 카드, 2026.8)
+
 
 WEEK1-PLAN의 남은 항목 ②③을 바로 시작할 수 있게 정리한 문서. **먼저 A를 5분 안에 끝내고 B로 넘어간다.**
 
