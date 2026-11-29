@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>규제에 따라 예치한 자산의 수익, 영업 vs 투자 (PG사·투자중개업) — K-IFRS 제1118호 쟁점</title>
+<meta name="description" content="전자결제대행(PG)사의 선불충전금·정산자금 관련 현금성자산과 투자중개업자의 투자자예탁금 별도예치금·장내파생상품 거래예치금에서 발생하는 수익을 영업 범주와 투자 범주 중 어디로 분류할지에 대한 K-IFRS 제1118호 쟁점. 회계기준원 정착지원 TF 6차 논의를 근거로 정리했습니다." />
+<meta name="keywords" content="K-IFRS 제1118호, IFRS 18, PG사, 전자결제대행, 선불충전금, 투자중개업, 투자자예탁금, 증거금, 현금및현금성자산, 문단 56, B39, 53⑶, 투자 범주, 영업 범주, 회계기준원" />
+<link rel="canonical" href="https://kifrs1118-archive.vercel.app/issues/regulatory-deposit-income" />
+
+<meta property="og:type" content="article" />
+<meta property="og:title" content="규제 때문에 맡겨 둔 돈의 이자, 영업일까 투자일까? — K-IFRS 제1118호 쟁점" />
+<meta property="og:description" content="현금성자산에는 '독립적이냐'는 질문 자체가 없다. PG사의 규제상 현금성자산도, 증권사의 예치금·증거금도 대다수가 투자 범주. 다만 IFRS 해석위원회 잠정 안건결정의 적용 범위에는 물음표가 남았습니다." />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://kifrs1118-archive.vercel.app/issues/regulatory-deposit-income" />
+<meta name="twitter:card" content="summary" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@350;400;500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "규제 때문에 맡겨 둔 돈의 이자, 영업일까 투자일까? — K-IFRS 제1118호 쟁점",
+  "description": "전자결제대행(PG)사의 선불충전금·정산자금 관련 현금성자산과 투자중개업자의 투자자예탁금 별도예치금·장내파생상품 거래예치금에서 발생하는 수익을 영업 범주와 투자 범주 중 어디로 분류할지에 대한 K-IFRS 제1118호 쟁점. 회계기준원 정착지원 TF 6차 논의를 근거로 정리했습니다.",
+  "inLanguage": "ko",
+  "about": {
+    "@type": "Thing",
+    "name": "K-IFRS 제1118호 재무제표 표시와 공시 (IFRS 18)"
+  },
+  "isBasedOn": "한국회계기준원 K-IFRS 제1118호 정착지원 TF 제6차 회의 논의내용 (2026.10.12) 안건 3",
+  "datePublished": "2026-11-29",
+  "author": {
+    "@type": "Person",
+    "@id": "https://kifrs1118-archive.vercel.app/about#author",
+    "name": "최경철",
+    "url": "https://kifrs1118-archive.vercel.app/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "K-IFRS 제1118호 쟁점 아카이브"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "K-IFRS 제1118호 쟁점 아카이브",
+      "item": "https://kifrs1118-archive.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "쟁점 해설",
+      "item": "https://kifrs1118-archive.vercel.app/issues"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "규제상 예치 자산의 수익"
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/shared.css" />
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">1118</span>
+      <span class="sep">|</span>
+      <span>K-IFRS 제1118호 쟁점 아카이브</span>
+    </div>
+  </div>
+  <div class="wrap" style="border-top:1px solid var(--line-soft);">
+    <nav class="crumb" aria-label="위치 경로">
+      <a href="/issues">쟁점 해설</a> ·
+      <span class="here">규제상 예치 자산의 수익</span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <p class="eyebrow">손익 카테고리 분류 · 현금성자산(53⑵)·53⑶</p>
+    <h1>규제 때문에 맡겨 둔 돈의 이자, 영업일까 투자일까?</h1>
+    <p class="dek">PG사는 선불충전금과 정산자금을, 증권사는 투자자예탁금과 증거금을 법에 따라 따로 맡겨 둡니다. 그 자산에서 나오는 이자가 <strong>사실상 주 수입원</strong>인데도 투자 범주일까요?</p>
+    <div class="source">
+      <span class="tag">TF 6차</span>
+      <span>회계기준원 K-IFRS 제1118호 정착지원 TF 제6차 회의 · 2026.10.12</span>
+      <span class="sep">·</span>
+      <a href="https://www.kasb.or.kr/front/board/List016008.do" target="_blank" rel="noopener">회계기준원 원문 확인 ↗</a>
+    </div>
+
+    <div class="verdict" role="note" aria-label="논의 결과">
+      <div class="lbl">논의 결과 · 잠정</div>
+      <div class="txt">대다수의 위원이 두 사례 모두 <strong>투자 범주</strong>로 보았습니다.</div>
+      <div class="note">PG사의 규제상 현금성자산은 53⑶이 아니라 <strong>53⑵·56의 별도 규정</strong>을 따르고 56의 예외에 해당하지 않으므로 투자입니다. 증권사의 예치금·증거금은 규제나 영업 관련성만으로 <strong>독립적 수익창출을 부정하기 어려워</strong> 투자입니다. 그 예치금이 현금성자산에 해당한다면 별도 규정이 적용돼 판단이 달라질 수 있다는 데도 대다수가 동의했습니다. 다만 근거로 든 IFRS 해석위원회 잠정 안건결정의 적용 범위에는 의문이 제기됐습니다.</div>
+    </div>
+
+    <section>
+      <h2>현황</h2>
+      <p class="sub">두 회사 모두 법령 때문에 대규모 자산을 쌓고, 그 수익이 손익에서 큰 비중을 차지합니다.</p>
+      <div class="facts">
+        <div class="row"><span class="who">사례 1 — PG사 A</span><br />전자금융업자로서 선불전자지급수단을 발행·관리하고 전자지급결제대행 업무를 합니다. 법령에 따라 <strong>선불충전금 전액과 정산대상금액</strong>을 신탁·예치·지급보증보험 중 하나로 금융회사를 통해 관리하며, 다른 목적으로 쓸 수 없고 안전한 방법으로만 운용합니다. 이 자산은 <span class="who">현금및현금성자산</span>으로 분류한다고 전제합니다.</div>
+        <div class="row"><span class="who">사례 1의 수익 구조</span><br />선불 발행·관리업에서는 이 현금성자산의 수익이 <strong>주된 수입원</strong>이고, 결제대행 업무에서도 영업이익의 유의적인 부분을 차지합니다. A사는 금융자산 투자가 주된 사업이 아니고 고객에게 금융을 제공하지도 않습니다.</div>
+        <div class="row"><span class="who">사례 2 — 투자중개업자 B</span><br />금융상품·파생상품 거래를 중개합니다. 법령과 거래소·청산기관 규정에 따라 <span class="who">투자자예탁금 별도예치금, 국내·해외 장내파생상품 거래증거금</span>을 반드시 맡겨야 하고, 이를 상각후원가 금융자산으로 인식합니다.</div>
+        <div class="row"><span class="who">사례 2의 비중</span><br />이 금융자산이 총자산의 <strong>약 70% 이상</strong>이고, 그 손익이 영업이익 대비 유의적입니다. 특정 자산 투자는 주된 사업이 아니라고 전제합니다.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>쟁점 ① PG사의 규제상 현금성자산</h2>
+      <div class="views stack">
+        <div class="view win">
+          <span class="badge">대다수 · 채택</span>
+          <h3>갑설 — 투자 범주</h3>
+          <p><span class="ref">B39</span>에 따라 현금성자산 투자가 주된 사업인지는 평가하지 않습니다. <span class="ref">56</span>의 예외(53⑶ 금융자산 투자가 주된 사업이거나, 고객금융이 주된 사업인 경우)가 아니면 투자입니다. <span class="ref">BC135·BC137</span>도 현금성자산 손익을 원칙적으로 투자로 두고 예외를 좁게 설계했다고 설명합니다.</p>
+        </div>
+        <div class="view min">
+          <span class="badge">을설</span>
+          <h3>주된 사업활동 평가 결과에 따라 영업 가능</h3>
+          <p>같은 영업 과정에서 규제로 생기는 현금성자산을 <span class="ref">B40</span>의 자산집단으로 볼 수 있습니다. 그 수익을 영업성과의 중요한 지표로 쓰고 부문정보로 공시한다면(<span class="ref">B34~B36</span>), 사실 판단을 통해 주된 사업활동으로 평가할 여지가 있습니다.</p>
+        </div>
+        <div class="view min">
+          <span class="badge">병설 · 소수</span>
+          <h3>독립적으로 수익을 내는 자산이 아니다 → 영업</h3>
+          <p>이 자산은 본업 과정에서 필수적으로 생기고, 별도의 투자 의사결정으로 취득한 것이 아닙니다. 법령 범위 안에서도 수익을 키우려는 실질적 관리활동이 있으므로 다른 자원과 독립적으로 수익을 낸다고 볼 수 없습니다.</p>
+        </div>
+      </div>
+      <div class="commentary">
+        <p>대다수는 <strong>현금성자산에는 53⑶의 독립성 판단을 하지 않는다</strong>는 구조를 근거로 들었습니다. 53⑵와 56이 따로 있고, PG사는 56의 어느 예외에도 해당하지 않습니다. 현금성자산 투자 자체가 주된 사업인지는 평가 대상이 아니므로 수익의 중요성이나 규제상 보유 의무만으로는 영업이 될 수 없다는 것입니다. 소수 위원은 이 자산이 결제·정산이라는 본업 프로세스의 결과로 생기므로 영업이 적정하다고 했습니다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>쟁점 ② 증권사의 예치금·증거금</h2>
+      <div class="views">
+        <div class="view win">
+          <span class="badge">대다수 · 채택</span>
+          <h3>갑설 — 53⑶ 자산 → 투자</h3>
+          <p>본업 과정에서 필수적으로 생기지만, 사업적 판단이 아니라 <strong>법적 규제에 따라 투자한 자산</strong>입니다. 본업 프로세스를 거쳐 수익을 내기보다 별개의 현금흐름이 수동적으로 생기는 구조이므로 다른 자원과 대부분 독립적입니다.</p>
+        </div>
+        <div class="view min">
+          <span class="badge">소수</span>
+          <h3>을설 — 결합 사용 자산 → 영업</h3>
+          <p>예치금 수익은 중개업의 <strong>주된 수입원</strong> 중 하나이고, 영업을 열심히 할수록 예치금과 수익이 함께 늘어납니다. 별도의 투자 의사결정으로 취득한 자산이 아니므로 독립적으로 수익을 낸다고 볼 수 없습니다.</p>
+        </div>
+      </div>
+      <div class="commentary">
+        <p>대다수는 예치금이 <span class="who">중개용역의 대가로 생긴 수취채권과 구별되고, 예치조건에 따라 수익을 낸다</span>는 점을 들었습니다. 규제상 예치 의무나 영업 규모에 따른 잔액 변동은 영업과의 관계를 보여 줄 뿐, 개별 예치금이 다른 자원과 결합해 용역을 제공하는 자산이라고 단정할 근거는 아니라는 것입니다.</p>
+        <p>비유도 나왔습니다. 차량을 등록할 때 의무적으로 사는 공채도 영업에 필요한 자산이라는 이유로 그 수익을 영업으로 보내면 <strong>영업 범주가 지나치게 커진다</strong>는 것입니다. 또 2026년 9월 IFRS 해석위원회의 잠정 안건결정을 고려하면, 예치금·증거금은 고객에게 재화·용역을 공급하는 과정에서 생긴 채무상품이 아니므로 투자로 보는 편이 그 논리와 맞는다고 했습니다.</p>
+        <p>소수 위원은 인출이 제한된 정기예금 같은 자산이 그 자체로는 53⑶을 충족하더라도, 투자수익을 얻으려는 것이 아니라 <strong>사업을 하기 위한 규제 의무를 이행하는 과정</strong>에서 예치한 것이라는 점을 중시했습니다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>쟁점 ③ 그 예치금이 현금성자산이라면</h2>
+      <div class="views">
+        <div class="view win">
+          <span class="badge">대다수 · 채택</span>
+          <h3>갑설 — 별도 규정이므로 판단이 달라질 수 있다</h3>
+          <p>현금성자산이면 <span class="ref">53⑵·56</span>을 적용하고, 53⑶의 요건으로 범주를 정하지 않습니다. B39에 따라 주된 사업 여부도 평가하지 않으므로 규제상 보유 의무나 중개업과의 관련성만으로는 영업이 될 수 없습니다.</p>
+        </div>
+        <div class="view min">
+          <span class="badge">소수</span>
+          <h3>을설 — 현금성자산이어도 독립성을 따진다</h3>
+          <p>현금성자산이라도 발생 원천과 보유 목적은 똑같습니다. 현금성자산이라는 사실만으로 영업활동과 독립적으로 수익을 내게 되는 것은 아니므로, 다른 자원과 결합해 수익을 낸다면 영업입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>핵심 해설 — 현금성자산은 다른 문으로 들어간다</h2>
+      <div class="commentary">
+        <p class="pull">현금성자산에는 '독립적인가'라는 질문 자체가 없다. 53⑵는 53⑶과 다른 문이다.</p>
+        <p>쟁점 ①과 ③을 함께 보면 구조가 선명합니다. 53은 투자 범주 자산을 셋으로 나누고, 그중 <code class="para">53⑵</code> 현금성자산에는 <code class="para">56</code> 이라는 <span class="who">전용 예외 목록</span>이 붙어 있습니다. 53⑶의 '개별적·독립적' 판단도, B40의 주된 사업 평가도 이 문에서는 열리지 않습니다(<code class="para">B39</code>).</p>
+        <p>그래서 쟁점 ③의 답이 '달라질 수 있다'입니다. 증권사 예치금을 53⑶으로 판단하면 결합 사용 여부를 다툴 여지가 있지만, 현금성자산으로 분류되는 순간 <strong>56의 예외에 해당하는지만</strong> 남습니다. 위원들이 <span class="who">인출이 제한된 예치금을 현금성자산으로 분류하느냐</span>가 1118호 적용에서 중요한 쟁점이 될 수 있다고 짚은 이유입니다. IFRS 해석위원회 안건결정을 고려해 국내 실무 분류가 적정한지 점검할 필요가 있다는 의견도 나왔습니다.</p>
+        <p>쟁점 ②에서는 53⑶의 '독립적'이 다시 다퉈졌고, 이번에는 대다수가 투자로 모였습니다. 1차 <a href="/issues/lease-deposit-interest">임차보증금</a>에서는 '본업을 하려면 필수적으로 생기는 자산'이라는 점이 영업 범주(잠정)의 근거였습니다. 이번에는 같은 논거가 소수의견에 머물렀습니다. 차이를 꼽자면 임차보증금 이자에는 <span class="who">선급리스료 요소</span>가 섞여 있었던 반면, 예치금은 <span class="who">예치조건에 따라 따로 이자가 붙는다</span>는 점입니다(작성자의 정리).</p>
+      </div>
+      <div class="callout">
+        <p><strong>열려 있는 고리 — IFRS 해석위원회 잠정 안건결정.</strong> 대다수가 근거로 든 2026년 9월 잠정 안건결정은 <span class="who">투자펀드가 보유한 금융자산</span>을 다룬 것입니다. 그 문구를 사실관계에서 떼어 내 규제상 예치금 같은 자산으로 일반화할 수 있는지 검토가 필요하다는 의견이 나왔습니다.</p>
+        <p class="keep">규제 예치금 이자를 영업으로 보는 견해와 규제를 고려하지 않는다는 견해가 회계법인 사이에 병존한다.</p>
+        <p>그래서 위원들은 잠정 안건결정에 대한 <strong>의견조회 결과를 지켜볼 필요</strong>가 있다고 했습니다. 최종 안건결정의 문구에 따라 이 쟁점의 근거가 보강되거나 흔들릴 수 있습니다. 반복해서 갈리는 53⑶ 문제는 <a href="/issues/faultlines">단층선 정리</a>에서 함께 볼 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>근거 문단</h2>
+      <p class="sub">아래는 논의에서 인용된 문단의 요지입니다. 원문 전체는 회계기준원에서 확인하세요.</p>
+      <div class="grounds">
+        <div class="ground"><div class="num">53</div><div class="desc"><span class="k">투자 범주의 세 갈래.</span> 관계기업 등 투자자산(⑴), 현금및현금성자산(⑵), 개별적으로 그리고 다른 자원과 대부분 독립적으로 수익을 내는 기타 자산(⑶)의 손익을 투자 범주로 분류한다.</div></div>
+        <div class="ground"><div class="num">56</div><div class="desc"><span class="k">현금성자산의 예외.</span> 현금성자산 손익은 투자 범주가 원칙이다. 53⑶ 금융자산 투자가 주된 사업이면 영업, 고객금융이 주된 사업이면 관련 현금성자산(예: 규제상 보유분)은 영업, 관련 없는 것은 회계정책 선택으로 분류한다.</div></div>
+        <div class="ground"><div class="num">B39</div><div class="desc"><span class="k">평가 불필요.</span> 현금성자산 투자가 주된 사업활동인지는 평가할 필요가 없고, 56의 예외가 아니면 투자 범주로 분류한다.</div></div>
+        <div class="ground"><div class="num">B34~B36</div><div class="desc"><span class="k">을설의 근거.</span> 매출총이익과 비슷한 중간합계를 영업성과의 중요한 지표로 쓰거나, 영업부문 정보가 특정 활동을 보여 주면 그 활동이 주된 사업활동이라는 증거가 될 수 있다.</div></div>
+        <div class="ground"><div class="num">B40</div><div class="desc"><span class="k">평가 단위.</span> 개별 자산 또는 공유 특성을 가진 자산집단으로 53⑶ 자산 투자가 주된 사업인지 평가한다. 금융자산 집합은 제1107호의 종류와 일관되게 묶는다.</div></div>
+        <div class="ground"><div class="num">BC135·BC137</div><div class="desc"><span class="k">IASB의 설계.</span> 특정 주된 사업활동이 없으면 현금성자산 손익을 투자로 두었고, 영업으로 돌리는 예외는 일정 금융자산에 주된 사업으로 투자하는 기업으로 좁혔다고 설명한다.</div></div>
+      </div>
+      <p class="src-link">문단 번호와 요지만 인용했습니다. 전문은 <a href="https://www.kasb.or.kr/" target="_blank" rel="noopener">한국회계기준원 K-IFRS 제1118호 원문 ↗</a>에서 확인하세요.</p>
+    </section>
+
+    <section>
+      <div class="tldr">
+        <div class="lbl">한 줄 정리 · 수험생용</div>
+        <p>“PG사의 규제상 현금성자산 → 53⑶ 판단 없이 53⑵·56 경로, 56 예외 아님 → 투자. 증권사 예치금·증거금 → 규제·영업 관련성만으로 독립성 부정 못 함 → 투자. 같은 예치금도 현금성자산이면 다른 문(56)으로 간다. 모두 대다수 의견.”</p>
+      </div>
+    </section>
+
+    <p class="notice">
+      <strong>출처·저작권.</strong> 이 페이지는 한국회계기준원이 공개한 K-IFRS 제1118호 정착지원 TF 제6차 회의(2026.10.12) 논의내용 중 안건 3를 요약·해설한 것입니다. TF 자료는 회계기준원의 공식절차를 거치지 않은 참고 자료로 공식의견과 다를 수 있습니다. 기준서 문단은 번호와 요지만 인용했으며, 전문은 회계기준원 원문을 확인하세요. 해설은 작성자의 이해를 정리한 것으로 공식 해석이 아니며, 구체적 사안에 대한 회계·감사·법률 자문이 아닙니다.
+    </p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mark">1118 · 쟁점 아카이브</span>
+    <span>회계기준원 공개자료 기반 · 비영리 학습용</span>
+  </div>
+</footer>
+
+</body>
+</html>
