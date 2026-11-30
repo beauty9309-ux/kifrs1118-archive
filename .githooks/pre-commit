@@ -3,7 +3,7 @@
 # 스테이징된 *.html 에 기준서 전문 복제 의심이 있으면 커밋을 막는다.
 # 오탐이라 확신하면:  git commit --no-verify
 
-files=$(git diff --cached --name-only --diff-filter=ACM | grep '\.html$')
+files=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.html$|^archive\.md$')
 [ -z "$files" ] && exit 0
 
 echo "▶ 저작권 자가검사 (check-copyright.js)…"

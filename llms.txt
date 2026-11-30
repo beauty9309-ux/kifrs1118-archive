@@ -1,0 +1,46 @@
+# K-IFRS 제1118호 쟁점 아카이브
+
+> 한국회계기준원 공개자료를 근거로 K-IFRS 제1118호(재무제표 표시와 공시)의 실무 쟁점과 타 기준서 개정을 정리한 비영리 학습용 아카이브. 기준서 문단은 번호와 요지만 인용하며, 회계기준원의 공식 해석이나 회계·감사·법률 자문이 아니다.
+
+- 전체 내용을 한 파일로: https://kifrs1118-archive.vercel.app/archive.md (내용 기준일 2026-11-29)
+- 운영 원칙: https://kifrs1118-archive.vercel.app/about
+
+## B · 쟁점 해설
+
+- [연결에서 여유자금 투자수익, 영업일까 투자일까?](https://kifrs1118-archive.vercel.app/issues/consolidated-investment-category): 결론, 2026.2.11
+- [자산 매각 미수금의 손상차손, 어느 범주로 가나?](https://kifrs1118-archive.vercel.app/issues/disposal-receivable-impairment): 결론, 2026.4.23
+- [1분기에 안 썼는데 연차에 조기적용해도 되나?](https://kifrs1118-archive.vercel.app/issues/early-adoption-interim-statements): 결론, 2026.4.23
+- [투자부동산 취득 외화미지급금의 환산손익, 어느 범주인가?](https://kifrs1118-archive.vercel.app/issues/fx-payable-translation-category): 결론, 2026.4.23 / 2026.9.10
+- [제1001호 영업손익을 IR에 쓰면 MPM인가?](https://kifrs1118-archive.vercel.app/issues/k1001-operating-profit-mpm): 결론, 2026.4.23
+- [임차보증금 이자수익, 영업일까 투자일까?](https://kifrs1118-archive.vercel.app/issues/lease-deposit-interest): 잠정, 2026.4.23
+- [건설사의 시행사 대여금, 영업일까 투자일까?](https://kifrs1118-archive.vercel.app/issues/developer-loan-category): 잠정, 2026.5.21
+- [유형자산을 빌려주고 받은 임대수익, 영업일까 투자일까?](https://kifrs1118-archive.vercel.app/issues/equipment-rental-income): 결론, 2026.5.21
+- [리스회사가 받은 임대보증금의 이자비용, 영업일까 재무일까?](https://kifrs1118-archive.vercel.app/issues/rental-deposit-interest-expense): 잠정, 2026.5.21
+- [종속기업주식 처분과 함께 맺은 파생상품 손익, 어느 규정으로 분류하나?](https://kifrs1118-archive.vercel.app/issues/subsidiary-derivative-category): 결론, 2026.5.21
+- [고객 금융제공 이자수익, 영업일까 투자일까?](https://kifrs1118-archive.vercel.app/issues/customer-financing-interest): 결론, 2026.6.23
+- [위험회피수단인 외화차입금의 이자비용, 영업일까 재무일까?](https://kifrs1118-archive.vercel.app/issues/fx-borrowing-hedge-interest): 잠정, 2026.6.23
+- [보험회사의 대출활동, 자산투자인가 고객금융제공인가?](https://kifrs1118-archive.vercel.app/issues/insurance-lending-activity): 결론, 2026.6.23
+- [연결에서 종속기업들의 금융자산, 하나로 묶어 볼 수 있나?](https://kifrs1118-archive.vercel.app/issues/consolidated-asset-grouping): 결론, 2026.7.24
+- [위험회피회계를 안 썼는데, 파생상품 손익을 원천 따라 분류할 수 있나?](https://kifrs1118-archive.vercel.app/issues/identified-risk-derivative): 결론, 2026.7.24
+- [매출채권 팩토링, 상환청구권 유무에 따라 범주가 갈리나?](https://kifrs1118-archive.vercel.app/issues/receivable-factoring): 결론, 2026.7.24
+- [정비사업조합 대여금 이자수익, 영업일까 투자일까?](https://kifrs1118-archive.vercel.app/issues/redevelopment-association-loan): 유보, 2026.7.24
+- [지분 취득 과정에서 생긴 선도계약 손익, 영업일까 투자일까?](https://kifrs1118-archive.vercel.app/issues/share-acquisition-forward): 유보, 2026.7.24
+- [민간투자사업 건설출자자의 출자금·대여금 손익, 영업일까 투자일까?](https://kifrs1118-archive.vercel.app/issues/soc-construction-investor): 유보, 2026.7.24
+- [지주회사가 피투자기업에 넣은 대여금·RCPS, 영업일까 투자일까?](https://kifrs1118-archive.vercel.app/issues/associate-loan-rcps-category): 결론, 2026.9.10
+- [종속기업 투자자와 맺은 Drag-Along·콜옵션, 자금조달 파생상품인가?](https://kifrs1118-archive.vercel.app/issues/drag-along-call-option-financing): 결론, 2026.9.10
+- [교환사채에서 분리한 교환권 손익, 재무일까 영업일까?](https://kifrs1118-archive.vercel.app/issues/exchangeable-bond-embedded-derivative): 잠정, 2026.9.10
+- [유형자산으로 분류된 건물의 일부를 임대한 수익, 영업일까 투자일까?](https://kifrs1118-archive.vercel.app/issues/ppe-property-partial-lease): 결론, 2026.9.10
+- [전대리스에서 상위리스의 변동리스료, 영업일까 투자일까?](https://kifrs1118-archive.vercel.app/issues/sublease-variable-lease-payments): 결론, 2026.9.10
+- [전환사채 발행자의 제3자 지정 매도청구권, 재무일까 영업일까?](https://kifrs1118-archive.vercel.app/issues/convertible-third-party-call): 결론, 2026.10.12
+- [규제 때문에 맡겨 둔 돈의 이자, 영업일까 투자일까?](https://kifrs1118-archive.vercel.app/issues/regulatory-deposit-income): 잠정, 2026.10.12
+- [종속기업 자금보충약정에서 나온 손익, 부채와 자산이 따로 가나?](https://kifrs1118-archive.vercel.app/issues/subsidiary-funding-support-agreement): 결론, 2026.10.12
+- [관계기업 측정방법을 바꿀 때도 C2의 공시 면제가 적용되나?](https://kifrs1118-archive.vercel.app/issues/transition-c7-c2-exemption): 잠정, 2026.10.12
+
+## A · 개정 상세
+
+- [제1007호 현금흐름표, 1118호로 무엇이 바뀌나?](https://kifrs1118-archive.vercel.app/amendments/k1007): 영향도 높음
+- [제1008호, 1118호로 무엇이 바뀌나?](https://kifrs1118-archive.vercel.app/amendments/k1008): 영향도 높음
+- [제1033호 주당이익, 1118호로 무엇이 바뀌나?](https://kifrs1118-archive.vercel.app/amendments/k1033): 영향도 중간
+- [제1034호 중간재무보고, 1118호로 무엇이 바뀌나?](https://kifrs1118-archive.vercel.app/amendments/k1034): 영향도 높음
+- [제1101호 최초채택, 1118호로 무엇이 바뀌나?](https://kifrs1118-archive.vercel.app/amendments/k1101): 영향도 중간
+- [제1115호 수익, 1118호로 무엇이 바뀌나?](https://kifrs1118-archive.vercel.app/amendments/k1115): 영향도 낮음

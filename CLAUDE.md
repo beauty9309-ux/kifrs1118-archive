@@ -64,7 +64,7 @@ https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=N
 4. **사이트 검색 색인도 수동 생성이다.** 페이지를 추가하거나 제목·본문을 고치면 `node build-search-index.js`를 다시 돌린다. 빠뜨리면 그 글이 사이트 검색에 안 잡히는데, **페이지는 멀쩡히 보이고 에러도 없어서 알아채기 어렵다.** 색인은 `issues/`·`amendments/`·`notes/`의 본문을 훑어 `search-index.json`을 만들며, 홈의 검색창(`search.js`)이 이 파일 하나만 받아 쓴다. **새 디렉터리를 만들면 `build-search-index.js`의 `collect()` 호출과 `search.js`의 배지 분기를 함께 고쳐야 한다** — 안 고치면 그 축 전체가 검색에서 빠진다.
    - **본문을 JS로 그리는 페이지는 색인에서 통째로 빠진다.** 색인기는 HTML만 훑으므로, 표를 스크립트가 렌더링하면 그 안의 낱말이 하나도 안 잡힌다(`notes/case-explorer.html`이 그렇다). `build-search-index.js`의 `dataText()`에 데이터 파일을 물려 두었으니, 같은 방식의 페이지를 만들면 여기에도 추가할 것.
 
-> **페이지를 추가하면 손대야 하는 곳은 넷이다** — ① 홈 피드 1줄 ② 해당 축 인덱스(`issues/index.html` · `amendments/index.html` · `notes/index.html`) 한 줄 ③ `sitemap.xml`의 `<url>` ④ `node build-search-index.js`. 넷 다 자동이 아니다.
+> **페이지를 추가하면 손대야 하는 곳은 넷이다** — ① 홈 피드 1줄 ② 해당 축 인덱스(`issues/index.html` · `amendments/index.html` · `notes/index.html`) 한 줄 ③ `sitemap.xml`의 `<url>` ④ `node build.js`(검색 색인 `search-index.json` + 공개용 아카이브 `archive.md`·`llms.txt`를 함께 만든다). 넷 다 자동이 아니다. ④를 빠뜨리면 CI가 'archive.md가 최신이 아님'으로 실패한다.
 
 ## 파일 규칙
 배포 구조는 **하위폴더로 확정**됐다(평면 아님).

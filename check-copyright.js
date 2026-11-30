@@ -11,6 +11,7 @@
  * 사용법:
  *   node check-copyright.js                # 저장소 내 모든 *.html 검사
  *   node check-copyright.js path/a.html    # 특정 파일만
+ *   node check-copyright.js archive.md     # 공개용 아카이브(.md는 줄 단위로 검사)
  * 종료코드: 의심 1건 이상이면 1(커밋 차단용), 없으면 0.
  */
 const fs = require("fs");
@@ -43,9 +44,21 @@ function normativeCount(text) {
   return n;
 }
 
+// Markdown(archive.md) → 줄별 텍스트 블록. HTML 태그가 없어서 blocks()로 나누면 파일 전체가 한 덩어리가 된다.
+// build-archive.js가 견해 하나·근거 문단 하나를 한 줄로 쓰므로, 줄 단위가 HTML의 요소 단위와 같다.
+// 근거 문단 줄 '- 49·50: 요지'는 HTML에서 .num과 .desc가 별개 블록이므로, 여기서도 번호를 떼고 요지만 센다.
+function mdBlocks(md) {
+  return md
+    .split(/\r?\n/)
+    .map((l) => l.replace(/^\s*(?:[-*]|#+)\s+/, "").replace(/\*\*/g, "").trim())
+    .map((l) => l.replace(/^[^:]{1,30}:\s+/, ""))
+    .filter(Boolean);
+}
+
 function checkFile(file) {
   const warnings = [];
-  for (const b of blocks(fs.readFileSync(file, "utf-8"))) {
+  const src = fs.readFileSync(file, "utf-8");
+  for (const b of file.endsWith(".md") ? mdBlocks(src) : blocks(src)) {
     const nc = normativeCount(b);
     if (b.length >= CFG.NORMATIVE_BLOCK_CHARS && nc >= CFG.NORMATIVE_HITS) {
       warnings.push({
@@ -76,7 +89,12 @@ function findHtml(dir) {
 }
 
 const args = process.argv.slice(2);
-const files = args.length ? args : findHtml(process.cwd());
+// 인자가 없으면 모든 *.html과, 공개용 아카이브(archive.md)를 함께 검사한다.
+// 다른 .md(CLAUDE.md, 계획 문서 등)는 공개 콘텐츠가 아니라서 넣지 않는다.
+const ARCHIVE = path.join(process.cwd(), "archive.md");
+const files = args.length
+  ? args
+  : [...findHtml(process.cwd()), ...(fs.existsSync(ARCHIVE) ? [ARCHIVE] : [])];
 let total = 0;
 for (const f of files) {
   const w = checkFile(f);

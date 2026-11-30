@@ -34,7 +34,7 @@ git ls-remote --heads origin kasb/<board>-<id>
    - '○차 안건 재논의'처럼 기존 쟁점을 다시 다룬 안건은 새 페이지 대신 **기존 페이지를 갱신**한다(`issues/fx-payable-translation-category.html`의 '재논의' 절이 예시).
    - 결론 라벨: 다수의견 확정=라벨 없음, 다수의견 있으나 IASB·IFRS IC 논의 등 후속 절차 대기=`· 잠정`, 다수의견 없음=`· 유보`.
    - 회계법인(4대 법인) 매뉴얼 인용은 본문에 싣지 않는다. 기준서 문단은 번호+자기 표현 요지만. 원문에 없는 문단 내용은 쓰지 말고 '원문 확인 필요'로 남긴다.
-5. 연결 작업: `issues/index.html` 목록 맨 위, `kifrs1118-home.html` 최근 업데이트 맨 위, `sitemap.xml` `<url>`, `issues/faultlines.html`의 건수·상태 표·해당 단층선(새 안건이 어느 단층선에 걸리는지 판단해 표 행 추가, 숫자 갱신), 그리고 `node build-search-index.js`.
+5. 연결 작업: `issues/index.html` 목록 맨 위, `kifrs1118-home.html` 최근 업데이트 맨 위, `sitemap.xml` `<url>`, `issues/faultlines.html`의 건수·상태 표·해당 단층선(새 안건이 어느 단층선에 걸리는지 판단해 표 행 추가, 숫자 갱신), 그리고 `node build.js`(검색 색인과 `archive.md`·`llms.txt`를 함께 갱신 — 빠뜨리면 PR의 CI가 실패한다).
 6. `node check-copyright.js` 통과 확인. 실패하면 문장을 고쳐 통과시킨다(우회 금지).
 7. `python -I -X utf8 scripts/check-kasb.py --mark-seen tf:<id>` (kasb-seen.json 갱신 — 병합되면 '본 것'이 된다).
 8. 커밋 → `git push -u origin kasb/tf-<id>` → PR 생성(base: master).
