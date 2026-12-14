@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>종속기업 잔여 지분 콜·풋옵션 손익, 영업일까 투자일까 — K-IFRS 제1118호 쟁점</title>
+<meta name="description" content="사업결합으로 종속기업 지분을 취득하며 잔여 지분에 대해 맺은 콜옵션(매입)·풋옵션(매도)의 손익이 별도재무제표에서 어느 범주인지, 행사가격이 고정인 경우와 재무수치에 연동되는 경우로 나눠 다룬 K-IFRS 제1118호 쟁점. 회계기준원 정착지원 TF 7차 논의를 근거로 정리했습니다." />
+<meta name="keywords" content="K-IFRS 제1118호, IFRS 18, 콜옵션, 풋옵션, 종속기업, 잔여 지분, 파생상품, B72, B73, 식별된 위험, 별도재무제표, 회계기준원" />
+<link rel="canonical" href="https://kifrs1118-archive.vercel.app/issues/subsidiary-call-put-option-category" />
+
+<meta property="og:type" content="article" />
+<meta property="og:title" content="종속기업 잔여 지분 콜·풋옵션 손익, 영업일까 투자일까? — K-IFRS 제1118호 쟁점" />
+<meta property="og:description" content="대다수는 위험관리 목적이 아니라는 전제에서 영업으로 보았습니다. 위험관리를 전제하면 콜·풋을 결합해 투자로 볼지 견해가 갈렸고, 행사가격이 재무수치에 연동되면 대다수가 영업을 지지했습니다." />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://kifrs1118-archive.vercel.app/issues/subsidiary-call-put-option-category" />
+<meta name="twitter:card" content="summary" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@350;400;500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "종속기업 잔여 지분 콜·풋옵션 손익, 영업일까 투자일까? — K-IFRS 제1118호 쟁점",
+  "description": "사업결합으로 종속기업 지분을 취득하며 잔여 지분에 대해 맺은 콜옵션(매입)·풋옵션(매도)의 손익이 별도재무제표에서 어느 범주인지, 행사가격이 고정인 경우와 재무수치에 연동되는 경우로 나눠 다룬 K-IFRS 제1118호 쟁점. 회계기준원 정착지원 TF 7차 논의를 근거로 정리했습니다.",
+  "inLanguage": "ko",
+  "about": {
+    "@type": "Thing",
+    "name": "K-IFRS 제1118호 재무제표 표시와 공시 (IFRS 18)"
+  },
+  "isBasedOn": "한국회계기준원 K-IFRS 제1118호 정착지원 TF 제7차 회의 논의내용 (2026.11.9) 안건 3",
+  "datePublished": "2026-12-14",
+  "author": {
+    "@type": "Person",
+    "@id": "https://kifrs1118-archive.vercel.app/about#author",
+    "name": "최경철",
+    "url": "https://kifrs1118-archive.vercel.app/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "K-IFRS 제1118호 쟁점 아카이브"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "K-IFRS 제1118호 쟁점 아카이브",
+      "item": "https://kifrs1118-archive.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "쟁점 해설",
+      "item": "https://kifrs1118-archive.vercel.app/issues"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "종속기업 취득 시 콜옵션·풋옵션"
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/shared.css" />
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">1118</span>
+      <span class="sep">|</span>
+      <span>K-IFRS 제1118호 쟁점 아카이브</span>
+    </div>
+  </div>
+  <div class="wrap" style="border-top:1px solid var(--line-soft);">
+    <nav class="crumb" aria-label="위치 경로">
+      <a href="/issues">쟁점 해설</a> ·
+      <span class="here">전환사채 제3자 지정 매도청구권</span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <p class="eyebrow">손익 카테고리 분류 · 파생상품(B72·B73)</p>
+    <h1>종속기업 잔여 지분 콜·풋옵션 손익, 영업일까 투자일까?</h1>
+    <p class="dek">종속기업을 취득하면서 기존 경영자와 <strong>잔여 지분에 대한 콜옵션(내가 매입)·풋옵션(상대가 매도)</strong>을 맺었습니다. 별도재무제표에서 두 파생상품 손익은 어느 범주일까요? 행사가격이 고정이냐 재무수치에 연동되느냐도 쟁점입니다.</p>
+    <div class="source">
+      <span class="tag">TF 7차</span>
+      <span>회계기준원 K-IFRS 제1118호 정착지원 TF 제7차 회의 · 2026.11.9 · 안건 3</span>
+      <span class="sep">·</span>
+      <a href="https://www.kasb.or.kr/front/board/List016008.do" target="_blank" rel="noopener">회계기준원 원문 확인 ↗</a>
+    </div>
+
+    <div class="verdict" role="note" aria-label="논의 결과">
+      <div class="lbl">논의 결과</div>
+      <div class="txt">① <strong>위험관리용이 아니라는 전제</strong>에서는 대다수가 <strong>영업</strong>으로 보았습니다. ② 행사가격이 고정되지 않은 경우에도 대다수가 <strong>영업</strong>을 지지했습니다.</div>
+      <div class="note">위험관리 목적이라는 전제로 가면 ‘콜·풋을 결합해 둘 다 투자’(을설)와 ‘풋은 영업’(병설)으로 견해가 나뉘었고, Case.2에서는 구체적 산식에 따라 판단이 달라질 수 있다는 의견도 기록됐습니다.</div>
+    </div>
+
+    <section>
+      <h2>현황</h2>
+      <p class="sub">파생상품 손익의 분류는 B72(위험관리용인가) → B73(자금조달에만 관련되는가) 순서로 내려갑니다. 이 사례는 B73⑴(자금조달)이 아니라 B73⑵(영업)로 떨어지느냐, B72로 올라가 투자가 되느냐의 갈림길입니다.</p>
+      <div class="facts">
+        <div class="row"><span class="who">구조</span><br />A사가 사업결합으로 종속기업 C사 지분을 취득하면서, C사의 기존 경영자이자 주주인 B와 주주간약정을 맺었습니다. B의 <strong>잔여 지분</strong>에 대해 A사는 콜옵션(매입), B는 풋옵션(매도)을 갖습니다.</div>
+        <div class="row"><span class="who">Case.1</span><br />두 옵션의 행사가격과 행사기간이 같고, 행사가격은 <strong>고정가격</strong>입니다.</div>
+        <div class="row"><span class="who">Case.2</span><br />행사가격·기간은 같지만, 행사가격을 매출·영업이익률 등 <strong>재무제표 수치에 배수와 가중치를 곱해</strong> 산정합니다.</div>
+        <div class="row"><span class="who">처리</span><br />A사는 콜옵션 권리와 풋옵션 의무를 각각 측정해 파생상품자산·부채와 손익으로 인식합니다. 별도재무제표에서 종속·관계기업 투자 손익은 투자 범주입니다. 식별된 위험을 관리하는지는 견해별 전제에 따라 달라집니다.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>쟁점 ① (Case.1) 고정가격이면 어느 범주인가</h2>
+      <div class="views stack">
+        <div class="view win">
+          <span class="badge">대다수 · 위험관리 목적이 아니라는 전제</span>
+          <h3>갑설 — 영업</h3>
+          <p>두 옵션을 식별된 위험을 관리하는 데 쓰지 않았다면 B72는 적용되지 않습니다. 자금조달에만 관련된 거래도 아니므로 B73⑵에 따라 영업 범주입니다. 같은 가격·기간의 콜 매입과 풋 매도는 선도계약처럼 볼 수 있어, 두 손익은 같은 범주(영업)입니다.</p>
+        </div>
+        <div class="view min">
+          <span class="badge">의견 갈림 · 위험관리 목적이라는 전제</span>
+          <h3>을설 — 둘 다 투자</h3>
+          <p>잔여 지분 취득 가격이 변동할 위험을 식별해 관리하려고 콜을 사고 풋을 판 것이라면, B72에 따라 <strong>관리하려는 위험의 영향을 받는 종속기업투자 손익</strong>과 같은 투자 범주입니다.</p>
+        </div>
+        <div class="view min">
+          <span class="badge">일부 위원</span>
+          <h3>병설 — 콜은 투자 가능, 풋은 영업</h3>
+          <p>풋옵션은 B가 행사 여부를 정하는 파생상품이어서 A사가 위험관리에 쓴다고 보기 어렵습니다. 콜 손익이 투자로 가더라도 풋 손익은 영업입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>쟁점 ② (Case.2) 행사가격이 변동하면 달라지나</h2>
+      <p class="sub">고정가격이 아닌 경우 판단이 달라지는지가 질문입니다.</p>
+      <div class="views stack">
+        <div class="view win">
+          <span class="badge">대다수 · 채택</span>
+          <h3>갑설 — 둘 다 영업</h3>
+          <p>행사가격 산식이 재무지표에 연동되면 잔여 지분의 가격변동 위험과 파생상품의 <strong>연계성을 확인하기 어렵다</strong>고 보았습니다. 일체형 위험회피(all-in-one) 요건에도 맞지 않는 구조이며, 위험관리를 하고 있지 않다면 영업입니다.</p>
+        </div>
+        <div class="view min">
+          <span class="badge">을설</span>
+          <h3>둘 다 투자</h3>
+          <p>옵션 행사로 인한 잔여 지분 취득은 발생가능성이 매우 높은 예상거래이고, 가격 산식은 비지배주주의 경영참여 유인과 거래금액 한정 의도를 반영한 것이므로 현금흐름위험 관리 목적이라는 논리입니다.</p>
+        </div>
+        <div class="view min">
+          <span class="badge">병설</span>
+          <h3>콜·풋 따로 — 풋은 영업</h3>
+          <p>Case.1의 병설과 같습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>핵심 해설 — 옵션이라는 형식이 말해 주는 것</h2>
+      <div class="commentary">
+        <p class="pull">형식이 선도계약이 아니라 옵션이면 '권리 확보'로 읽히고, 가격이 재무수치에 연동되면 '위험관리'로 읽히기 어렵다.</p>
+        <p>대다수가 Case.1에서 영업을 택한 전제는 <strong>옵션 계약이 잔여 지분 취득 '권리'를 확보하려는 것이고 위험관리용이 아니라는 것</strong>입니다. 한 위원은 가격변동 위험만 관리하려면 일반적으로 선도계약을 맺지 옵션을 쓰지 않는다고 짚었습니다. 옵션은 보유자가 행사하지 않으면 거래 자체가 안 생길 수 있기 때문입니다.</p>
+        <p>위험관리를 전제로 하면 견해가 갈렸습니다. 한쪽은 콜 매입과 풋 매도는 한쪽이 행사하면 다른 쪽이 소멸해 <strong>독립된 계약으로 보기 어려우니 결합해서</strong> 위험관리 여부를 판단하는 것이 B72의 취지(<span class='ref'>BC227</span>)에 맞는다고 했습니다. 다른 쪽은 <strong>매도한 옵션은 상대방이 유리할 때 행사하는 것</strong>이라 위험관리 수단으로 보기 어려우니 풋은 영업이라고 했습니다.</p>
+        <p>Case.2에서는 대다수가 영업으로 모였지만 일부는 산식을 보자고 했습니다. 행사가격이 공정가치와 비슷하게 따라가는 것이 아니라 <strong>일정 범위에서 가격변동 위험을 제한</strong>하는 효과가 있다면 콜 손익을 투자로 볼 수 있다는 의견과, 매출·영업손익 등에 연동돼 공정가치와 유사하게 조정된다면 파생상품이 잔여 지분의 가격변동 위험을 관리할 수 없다는 의견이 함께 기록됐습니다.</p>
+        <p>이 안건은 4차의 <a href='/issues/identified-risk-derivative'>식별된 위험 판단 기준</a>, <a href='/issues/share-acquisition-forward'>지분취득 선도계약</a>, 5차의 <a href='/issues/subsidiary-derivative-category'>종속기업주식 처분 파생상품</a>과 이어집니다. 논의에서 일체형 위험회피를 설명하는 데 쓰인 법인 매뉴얼 내용은 이 페이지에 싣지 않았습니다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>근거 문단</h2>
+      <p class="sub">아래는 논의에서 인용된 문단의 요지입니다. 원문 전체는 회계기준원에서 확인하세요.</p>
+      <div class="grounds">
+        <div class="ground"><div class="num">B70</div><div class="desc"><span class='k'>지정된 위험회피수단.</span> 지정된 수단의 손익은 관리하려는 위험의 영향을 받는 수익·비용과 같은 범주로 분류한다. 총액 가산이 필요하면 영업으로 분류한다.</div></div>
+        <div class="ground"><div class="num">B72</div><div class="desc"><span class='k'>위험관리용 파생상품.</span> 지정하지 않았어도 식별된 위험 관리에 쓰는 파생상품 손익에는 B70을 적용한다. 총액 가산이나 과도한 원가·노력이 들면 영업으로 분류한다.</div></div>
+        <div class="ground"><div class="num">B73</div><div class="desc"><span class='k'>그 밖의 파생상품.</span> 위험관리용이 아니면 자금조달에만 관련된 경우 재무, 그 밖에는 영업으로 분류한다.</div></div>
+        <div class="ground"><div class="num">BC227</div><div class="desc"><span class='k'>연계성.</span> 파생상품과 관리하려는 위험 사이의 연계성을 식별할 수 있을 것으로 IASB가 예상한 배경을 설명한다.</div></div>
+        <div class="ground"><div class="num">BC232·BC233</div><div class="desc"><span class='k'>자금조달·그 밖.</span> 위험관리용도 자금조달 관련도 아닌 파생상품은 독립적으로 수익을 내는 성격이지만 투자 범주 분류는 요구하지 않기로 했다.</div></div>
+      </div>
+      <p class="src-link">문단 번호와 요지만 인용했습니다. 전문은 <a href="https://www.kasb.or.kr/" target="_blank" rel="noopener">한국회계기준원 K-IFRS 제1118호 원문 ↗</a>에서 확인하세요.</p>
+    </section>
+
+
+    <section>
+      <div class="tldr">
+        <div class="lbl">한 줄 정리 · 수험생용</div>
+        <p>“종속기업 잔여 지분 콜·풋 → 위험관리용이 아니면 B73⑵ 영업(대다수). 위험관리 목적이면 콜·풋 결합해 투자(을설) vs 풋만 영업(병설)로 갈림. 행사가격이 재무수치에 연동되면 연계성 확인이 어려워 영업(대다수).”</p>
+      </div>
+    </section>
+
+    <p class="notice">
+      <strong>출처·저작권.</strong> 이 페이지는 한국회계기준원이 공개한 K-IFRS 제1118호 정착지원 TF 제7차 회의(2026.11.9) 논의내용 중 안건 3를 요약·해설한 것입니다. TF 자료는 회계기준원의 공식절차를 거치지 않은 참고 자료로 공식의견과 다를 수 있습니다. 기준서 문단은 번호와 요지만 인용했으며, 전문은 회계기준원 원문을 확인하세요. 해설은 작성자의 이해를 정리한 것으로 공식 해석이 아니며, 구체적 사안에 대한 회계·감사·법률 자문이 아닙니다.
+    </p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mark">1118 · 쟁점 아카이브</span>
+    <span>회계기준원 공개자료 기반 · 비영리 학습용</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 > 한국회계기준원 공개자료를 근거로 K-IFRS 제1118호(재무제표 표시와 공시)의 실무 쟁점과 타 기준서 개정을 정리한 비영리 학습용 아카이브. 기준서 문단은 번호와 요지만 인용하며, 회계기준원의 공식 해석이나 회계·감사·법률 자문이 아니다.
 
-- 전체 내용을 한 파일로: https://kifrs1118-archive.vercel.app/archive.md (내용 기준일 2026-11-29)
+- 전체 내용을 한 파일로: https://kifrs1118-archive.vercel.app/archive.md (내용 기준일 2026-12-14)
 - 운영 원칙: https://kifrs1118-archive.vercel.app/about
 
 ## B · 쟁점 해설
@@ -35,6 +35,11 @@
 - [규제 때문에 맡겨 둔 돈의 이자, 영업일까 투자일까?](https://kifrs1118-archive.vercel.app/issues/regulatory-deposit-income): 잠정, 2026.10.12
 - [종속기업 자금보충약정에서 나온 손익, 부채와 자산이 따로 가나?](https://kifrs1118-archive.vercel.app/issues/subsidiary-funding-support-agreement): 결론, 2026.10.12
 - [관계기업 측정방법을 바꿀 때도 C2의 공시 면제가 적용되나?](https://kifrs1118-archive.vercel.app/issues/transition-c7-c2-exemption): 잠정, 2026.10.12
+- [K-IFRS 최초채택기업도 한132.4를 적용하나?](https://kifrs1118-archive.vercel.app/issues/first-time-adopter-han132-4): 결론, 2026.11.9
+- [주된 사업활동 평가 결과가 바뀌면, B41과 30⑴ 중 어느 쪽을 따르나?](https://kifrs1118-archive.vercel.app/issues/principal-activity-change-b41): 결론, 2026.11.9
+- [부동산 직접·간접투자를 하나의 주된 사업활동으로 볼 수 있나?](https://kifrs1118-archive.vercel.app/issues/real-estate-indirect-investment-unit): 결론, 2026.11.9
+- [판매비와 관리비, 반드시 따로 표시해야 하나?](https://kifrs1118-archive.vercel.app/issues/selling-admin-expense-separate-line): 결론, 2026.11.9
+- [종속기업 잔여 지분 콜·풋옵션 손익, 영업일까 투자일까?](https://kifrs1118-archive.vercel.app/issues/subsidiary-call-put-option-category): 결론, 2026.11.9
 
 ## A · 개정 상세
 
